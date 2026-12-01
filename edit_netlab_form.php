@@ -1,0 +1,78 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Editing form for NetLab questions.
+ *
+ * @package    qtype_netlab
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * NetLab question editing form definition.
+ *
+ * @package    qtype_netlab
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class qtype_netlab_edit_form extends question_edit_form {
+    /**
+     * Add NetLab-specific form fields.
+     *
+     * @param MoodleQuickForm $mform
+     */
+    protected function definition_inner($mform) {
+        $presets = [
+            'troubleshooting_lab' => get_string('preset_troubleshooting', 'qtype_netlab'),
+            'basic_lan' => get_string('preset_basic_lan', 'qtype_netlab'),
+            'router_on_a_stick' => get_string('preset_roas', 'qtype_netlab'),
+            'stp_triangle' => get_string('preset_stp', 'qtype_netlab'),
+            'ospf_triangle' => get_string('preset_ospf', 'qtype_netlab'),
+            'dhcp_dns_http_acl' => get_string('preset_dhcp_web', 'qtype_netlab'),
+        ];
+        $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
+        $mform->setDefault('preset', 'troubleshooting_lab');
+
+        $mform->addElement('advcheckbox', 'allowtopologyedit', get_string('allowtopologyedit', 'qtype_netlab'));
+        $mform->setDefault('allowtopologyedit', 1);
+
+        $mform->addElement('textarea', 'initialtopology', get_string('initialtopology', 'qtype_netlab'), ['rows' => 6, 'cols' => 70]);
+        $mform->setType('initialtopology', PARAM_RAW);
+
+        $defaulttests = json_encode([
+            ['id' => 'T1', 'type' => 'interface', 'device' => 'R1', 'iface' => 'g0/1', 'expectUp' => true, 'weight' => 1, 'label' => 'Enable R1 g0/1'],
+            ['id' => 'T2', 'type' => 'ping', 'src' => 'PC1', 'dst' => '192.168.20.10', 'expectSuccess' => true, 'weight' => 2, 'label' => 'PC1 pings PC2'],
+        ], JSON_PRETTY_PRINT);
+        $mform->addElement('textarea', 'gradingtests', get_string('gradingtests', 'qtype_netlab'), ['rows' => 8, 'cols' => 70]);
+        $mform->setType('gradingtests', PARAM_RAW);
+        $mform->setDefault('gradingtests', $defaulttests);
+
+        $this->add_combined_feedback_fields(true);
+        $this->add_interactive_settings(true, true);
+    }
+
+    /**
+     * Question type identifier.
+     *
+     * @return string
+     */
+    public function qtype(): string {
+        return 'netlab';
+    }
+}

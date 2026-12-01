@@ -1,0 +1,44 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Strings for component 'qtype_netlab', language 'en'.
+ *
+ * @package    qtype_netlab
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['allowtopologyedit'] = 'Allow students to add/remove devices and cables';
+$string['gradingtests'] = 'Grading assertions (JSON)';
+$string['initialtopology'] = 'Custom initial topology (netlab/v1 JSON, optional)';
+$string['noresponse'] = 'No network configuration submitted';
+$string['pleaseconfigurenetwork'] = 'Please interact with the network simulator before submitting.';
+$string['pluginname'] = 'NetLab Network Simulation';
+$string['pluginname_help'] = 'Students build, configure, or troubleshoot a live computer network (GUI + Cisco-like IOS CLI) and are graded automatically on connectivity, VLSM subnetting, and protocol state.';
+$string['pluginnameadding'] = 'Adding a NetLab Network Simulation question';
+$string['pluginnameediting'] = 'Editing a NetLab Network Simulation question';
+$string['pluginnamesummary'] = 'Interactive Cisco Packet Tracer-style networking question with automatic grading.';
+$string['preset'] = 'Base topology preset';
+$string['preset_basic_lan'] = 'Basic LAN (Switch + 3 PCs)';
+$string['preset_dhcp_web'] = 'DHCP Relay + DNS + HTTP + ACL';
+$string['preset_ospf'] = 'OSPFv2 (3 Routers)';
+$string['preset_roas'] = 'VLAN + Router-on-a-Stick';
+$string['preset_stp'] = 'STP (802.1D) Loop Prevention';
+$string['preset_troubleshooting'] = 'Troubleshooting Lab (2 Faults)';
+$string['privacy:metadata'] = 'The NetLab question type does not store any personal data outside Moodle core question attempts.';

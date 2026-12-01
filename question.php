@@ -1,0 +1,180 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * NetLab question definition class.
+ *
+ * @package    qtype_netlab
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+require_once($CFG->dirroot . '/question/type/questionbase.php');
+
+/**
+ * Represents a NetLab interactive networking question.
+ *
+ * @package    qtype_netlab
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class qtype_netlab_question extends question_graded_automatically {
+    /** @var string Preset key when initialtopology is empty. */
+    public $preset = 'troubleshooting_lab';
+
+    /** @var string Initial netlab/v1 topology JSON. */
+    public $initialtopology = '';
+
+    /** @var string JSON array of weighted grading assertions. */
+    public $gradingtests = '[]';
+
+    /** @var int Whether students may add/remove devices and cables. */
+    public $allowtopologyedit = 1;
+
+    /** @var string Combined feedback fields. */
+    public $correctfeedback;
+    public $correctfeedbackformat;
+    public $partiallycorrectfeedback;
+    public $partiallycorrectfeedbackformat;
+    public $incorrectfeedback;
+    public $incorrectfeedbackformat;
+    public $shownumcorrect;
+
+    /**
+     * Expected response variable carrying serialized topology + deterministic grade report.
+     *
+     * @return array
+     */
+    public function get_expected_data(): array {
+        return ['answer' => PARAM_RAW];
+    }
+
+    /**
+     * Decode stored JSON answer.
+     *
+     * @param string $answer
+     * @return array|null
+     */
+    public static function decode_answer(string $answer): ?array {
+        if ($answer === '') {
+            return null;
+        }
+        $data = json_decode($answer, true);
+        if (!is_array($data) || empty($data['topology']) || empty($data['grade'])) {
+            return null;
+        }
+        return $data;
+    }
+
+    /**
+     * Check whether response is complete enough to be graded.
+     *
+     * @param array $response
+     * @return bool
+     */
+    public function is_complete_response(array $response): bool {
+        if (!isset($response['answer']) || $response['answer'] === '') {
+            return false;
+        }
+        $data = self::decode_answer($response['answer']);
+        return $data !== null && isset($data['grade']['fraction']);
+    }
+
+    /**
+     * Validation error message for incomplete responses.
+     *
+     * @param array $response
+     * @return string
+     */
+    public function get_validation_error(array $response): string {
+        if ($this->is_complete_response($response)) {
+            return '';
+        }
+        return get_string('pleaseconfigurenetwork', 'qtype_netlab');
+    }
+
+    /**
+     * Check if two responses are identical.
+     *
+     * @param array $prevresponse
+     * @param array $newresponse
+     * @return bool
+     */
+    public function is_same_response(array $prevresponse, array $newresponse): bool {
+        return ($prevresponse['answer'] ?? '') === ($newresponse['answer'] ?? '');
+    }
+
+    /**
+     * Grade student response using weighted assertion results (partial credit supported).
+     *
+     * @param array $response
+     * @return array
+     */
+    public function grade_response(array $response): array {
+        if (!$this->is_gradable_response($response)) {
+            return [0.0, question_state::$gradedwrong];
+        }
+        $data = self::decode_answer($response['answer']);
+        if (!$data || !isset($data['grade']['fraction'])) {
+            return [0.0, question_state::$gradedwrong];
+        }
+        $fraction = max(0.0, min(1.0, (float)$data['grade']['fraction']));
+        return [$fraction, question_state::graded_state_for_fraction($fraction)];
+    }
+
+    /**
+     * Plain-text summary of the student's submitted network state and test results.
+     *
+     * @param array $response
+     * @return string
+     */
+    public function summarise_response(array $response): string {
+        $data = self::decode_answer($response['answer'] ?? '');
+        if (!$data) {
+            return get_string('noresponse', 'qtype_netlab');
+        }
+        $g = $data['grade'];
+        $passed = (int)($g['passedCount'] ?? 0);
+        $total = (int)($g['totalCount'] ?? 0);
+        $pct = round(((float)($g['fraction'] ?? 0.0)) * 100);
+        return "NetLab: {$passed}/{$total} tests passed ({$pct}%)";
+    }
+
+    /**
+     * Summary of expected assertions.
+     *
+     * @return string
+     */
+    public function get_right_answer_summary(): string {
+        $tests = json_decode($this->gradingtests ?: '[]', true);
+        if (!is_array($tests) || count($tests) === 0) {
+            return '';
+        }
+        $labels = array_map(fn($t) => $t['label'] ?? ($t['type'] ?? 'test'), $tests);
+        return implode('; ', $labels);
+    }
+
+    /**
+     * No single static correct response (multiple valid IP/VLSM/routing solutions exist).
+     *
+     * @return array
+     */
+    public function get_correct_response(): array {
+        return [];
+    }
+}

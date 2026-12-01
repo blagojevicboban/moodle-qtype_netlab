@@ -1,0 +1,44 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Strings for component 'qtype_netlab', language 'sr_lt'.
+ *
+ * @package    qtype_netlab
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['allowtopologyedit'] = 'Dozvoli učenicima dodavanje/brisanje uređaja i kablova';
+$string['gradingtests'] = 'Testovi za automatsko ocenjivanje (JSON)';
+$string['initialtopology'] = 'Prilagođena početna topologija (netlab/v1 JSON, opciono)';
+$string['noresponse'] = 'Mrežna konfiguracija nije predata';
+$string['pleaseconfigurenetwork'] = 'Podesite mrežu u simulatoru pre predaje odgovora.';
+$string['pluginname'] = 'NetLab simulacija mreže';
+$string['pluginname_help'] = 'Učenici grade, konfigurišu ili popravljaju računarsku mrežu (GUI + Cisco IOS CLI), a sistem ih automatski ocenjuje na osnovu konektivnosti, VLSM podmrežavanja i stanja protokola.';
+$string['pluginnameadding'] = 'Dodavanje NetLab pitanja';
+$string['pluginnameediting'] = 'Izmena NetLab pitanja';
+$string['pluginnamesummary'] = 'Interaktivno pitanje za računarske mreže po ugledu na Cisco Packet Tracer sa automatskim ocenjivanjem.';
+$string['preset'] = 'Osnovni šablon topologije';
+$string['preset_basic_lan'] = 'Osnovni LAN (Switch + 3 PC)';
+$string['preset_dhcp_web'] = 'DHCP Relay + DNS + HTTP + ACL';
+$string['preset_ospf'] = 'OSPFv2 (3 rutera)';
+$string['preset_roas'] = 'VLAN + Router-on-a-Stick';
+$string['preset_stp'] = 'STP (802.1D) zaštita od petlje';
+$string['preset_troubleshooting'] = 'Troubleshooting vežba (2 kvara)';
+$string['privacy:metadata'] = 'Tip pitanja NetLab ne čuva lične podatke van standardnih Moodle pokušaja na kvizu.';
