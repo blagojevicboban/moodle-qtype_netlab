@@ -40,11 +40,19 @@ class qtype_netlab_edit_form extends question_edit_form {
     protected function definition_inner($mform) {
         $presets = [
             'troubleshooting_lab' => get_string('preset_troubleshooting', 'qtype_netlab'),
+            'troubleshooting_vlan' => get_string('preset_troubleshooting_vlan', 'qtype_netlab'),
             'basic_lan' => get_string('preset_basic_lan', 'qtype_netlab'),
+            'static_routing' => get_string('preset_static_routing', 'qtype_netlab'),
+            'vlsm_three_subnets' => get_string('preset_vlsm', 'qtype_netlab'),
+            'vlan_trunk_two_switches' => get_string('preset_vlan_trunk', 'qtype_netlab'),
             'router_on_a_stick' => get_string('preset_roas', 'qtype_netlab'),
+            'l3_switch_svi' => get_string('preset_l3_svi', 'qtype_netlab'),
             'stp_triangle' => get_string('preset_stp', 'qtype_netlab'),
             'ospf_triangle' => get_string('preset_ospf', 'qtype_netlab'),
+            'nat_pat_isp' => get_string('preset_nat_pat', 'qtype_netlab'),
+            'extended_acl_http' => get_string('preset_acl_http', 'qtype_netlab'),
             'dhcp_dns_http_acl' => get_string('preset_dhcp_web', 'qtype_netlab'),
+            'ipv6_dual_stack' => get_string('preset_ipv6', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');
