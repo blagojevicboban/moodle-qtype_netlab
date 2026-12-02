@@ -9,6 +9,8 @@ Auto-graded Moodle Quiz question type for computer networking labs (CCNA 1/2). S
 
 **Live demo:** https://demo.codelabedu.com
 
+![NetLab for Moodle interactive demo](docs/screenshots/hero.gif)
+
 ## Features
 
 | Feature | Description |
