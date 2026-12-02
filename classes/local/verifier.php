@@ -176,7 +176,8 @@ class verifier {
             if (!is_array($iface)) {
                 continue;
             }
-            $name = isset($iface['name']) ? self::canonical_interface_name((string)$iface['name']) : self::canonical_interface_name((string)$key);
+            $rawname = isset($iface['name']) ? (string)$iface['name'] : (string)$key;
+            $name = self::canonical_interface_name($rawname);
             if (strcasecmp($name, $canon) === 0) {
                 return $iface + ['name' => $name];
             }
@@ -453,7 +454,8 @@ class verifier {
         if (isset($test['maxMacs']) && (int)($ps['maximum'] ?? 1) !== (int)$test['maxMacs']) {
             return ['passed' => false, 'detail' => 'Port security maximum MACs mismatch'];
         }
-        if (!empty($test['violation']) && strtolower((string)($ps['violation'] ?? 'shutdown')) !== strtolower((string)$test['violation'])) {
+        $actualviol = strtolower((string)($ps['violation'] ?? 'shutdown'));
+        if (!empty($test['violation']) && $actualviol !== strtolower((string)$test['violation'])) {
             return ['passed' => false, 'detail' => 'Port security violation mode mismatch'];
         }
         return ['passed' => true, 'detail' => 'Port security verified'];
