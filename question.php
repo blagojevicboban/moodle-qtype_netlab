@@ -46,13 +46,25 @@ class qtype_netlab_question extends question_graded_automatically {
     /** @var int Whether students may add/remove devices and cables. */
     public $allowtopologyedit = 1;
 
-    /** @var string Combined feedback fields. */
+    /** @var string Feedback for a fully correct response. */
     public $correctfeedback;
+
+    /** @var int Format of correct feedback. */
     public $correctfeedbackformat;
+
+    /** @var string Feedback for a partially correct response. */
     public $partiallycorrectfeedback;
+
+    /** @var int Format of partially correct feedback. */
     public $partiallycorrectfeedbackformat;
+
+    /** @var string Feedback for an incorrect response. */
     public $incorrectfeedback;
+
+    /** @var int Format of incorrect feedback. */
     public $incorrectfeedbackformat;
+
+    /** @var int Whether to show the number of correct parts. */
     public $shownumcorrect;
 
     /**

@@ -22,8 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * NetLab question editing form definition.
  *
@@ -55,6 +53,14 @@ class qtype_netlab_edit_form extends question_edit_form {
             'extended_acl_http' => get_string('preset_acl_http', 'qtype_netlab'),
             'dhcp_dns_http_acl' => get_string('preset_dhcp_web', 'qtype_netlab'),
             'ipv6_dual_stack' => get_string('preset_ipv6', 'qtype_netlab'),
+            'wifi_wpa2_dhcp' => get_string('preset_wifi', 'qtype_netlab'),
+            'hsrp_failover' => get_string('preset_hsrp', 'qtype_netlab'),
+            'etherchannel_lacp' => get_string('preset_etherchannel', 'qtype_netlab'),
+            'port_security_ssh' => get_string('preset_portsec_ssh', 'qtype_netlab'),
+            'ripv2_chain' => get_string('preset_ripv2', 'qtype_netlab'),
+            'ebgp_two_as' => get_string('preset_ebgp', 'qtype_netlab'),
+            'gre_tunnel_isp' => get_string('preset_gre', 'qtype_netlab'),
+            'syslog_tftp_mail_sniffer' => get_string('preset_ops_sniffer', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');
@@ -62,12 +68,23 @@ class qtype_netlab_edit_form extends question_edit_form {
         $mform->addElement('advcheckbox', 'allowtopologyedit', get_string('allowtopologyedit', 'qtype_netlab'));
         $mform->setDefault('allowtopologyedit', 1);
 
-        $mform->addElement('textarea', 'initialtopology', get_string('initialtopology', 'qtype_netlab'), ['rows' => 6, 'cols' => 70]);
+        $mform->addElement(
+            'textarea',
+            'initialtopology',
+            get_string('initialtopology', 'qtype_netlab'),
+            ['rows' => 6, 'cols' => 70]
+        );
         $mform->setType('initialtopology', PARAM_RAW);
 
         $defaulttests = json_encode([
-            ['id' => 'T1', 'type' => 'interface', 'device' => 'R1', 'iface' => 'g0/1', 'expectUp' => true, 'weight' => 1, 'label' => 'Enable R1 g0/1'],
-            ['id' => 'T2', 'type' => 'ping', 'src' => 'PC1', 'dst' => '192.168.20.10', 'expectSuccess' => true, 'weight' => 2, 'label' => 'PC1 pings PC2'],
+            [
+                'id' => 'T1', 'type' => 'interface', 'device' => 'R1', 'iface' => 'g0/1',
+                'expectUp' => true, 'weight' => 1, 'label' => 'Enable R1 g0/1',
+            ],
+            [
+                'id' => 'T2', 'type' => 'ping', 'src' => 'PC1', 'dst' => '192.168.20.10',
+                'expectSuccess' => true, 'weight' => 2, 'label' => 'PC1 pings PC2',
+            ],
         ], JSON_PRETTY_PRINT);
         $mform->addElement('textarea', 'gradingtests', get_string('gradingtests', 'qtype_netlab'), ['rows' => 8, 'cols' => 70]);
         $mform->setType('gradingtests', PARAM_RAW);

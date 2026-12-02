@@ -90,6 +90,35 @@ const PRESET_TESTS = {
     ipv6_dual_stack: [
         {id: 'T1', type: 'ping6', src: 'PC1', dst: '2001:db8:2::10', expectSuccess: true, weight: 2, label: 'IPv6 ping PC1 -> PC2'},
     ],
+    wifi_wpa2_dhcp: [
+        {id: 'T1', type: 'wifi_associated', device: 'LAP1', expectAp: 'AP1', weight: 1, label: 'Laptop1 associated with WiFi-AP'},
+        {id: 'T2', type: 'dhcp', client: 'LAP1', expectSubnet: '192.168.50.0/24', weight: 1, label: 'Laptop1 gets DHCP lease over Wi-Fi'},
+        {id: 'T3', type: 'http', src: 'LAP1', host: '192.168.50.10', expectStatus: 200, weight: 1, label: 'Laptop1 reaches Web portal'},
+    ],
+    hsrp_failover: [
+        {id: 'T1', type: 'hsrp_active', device: 'R1', iface: 'g0/0', expectState: 'Active', weight: 1, label: 'R1 is HSRP Active'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '10.0.100.50', expectSuccess: true, weight: 2, label: 'PC1 reaches CoreSrv via VIP'},
+    ],
+    etherchannel_lacp: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.5.0.2', expectSuccess: true, weight: 2, label: 'PC1 pings PC2 across EtherChannel'},
+    ],
+    port_security_ssh: [
+        {id: 'T1', type: 'ssh', src: 'PC1', dst: '10.99.0.1', username: 'admin', password: 'netlab2026', expectSuccess: true, weight: 2, label: 'AdminPC authenticates via SSH'},
+    ],
+    ripv2_chain: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.3.0.10', expectSuccess: true, weight: 2, label: 'PC1 pings PC2 via RIPv2'},
+    ],
+    ebgp_two_as: [
+        {id: 'T1', type: 'bgp_peer', device: 'R1', expectMinPeers: 1, weight: 1, label: 'R1 establishes eBGP peer with ISP'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '203.0.113.50', expectSuccess: true, weight: 2, label: 'PC-AS1 reaches CloudSrv'},
+    ],
+    gre_tunnel_isp: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.2.0.10', expectSuccess: true, weight: 2, label: 'HQ-PC pings Branch-PC through GRE Tunnel0'},
+    ],
+    syslog_tftp_mail_sniffer: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.60.0.50', expectSuccess: true, weight: 1, label: 'PC1 reaches OpsServer'},
+        {id: 'T2', type: 'sniffer_captured', device: 'SNF', minPackets: 2, weight: 1, label: 'Sniffer1 captures traffic'},
+    ],
 };
 
 /**
