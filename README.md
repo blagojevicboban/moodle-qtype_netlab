@@ -21,6 +21,14 @@ Auto-graded Moodle Quiz question type for computer networking labs (CCNA 1/2). S
 | Visual Test Builder | Interactive row-based assertion editor above the JSON field with two-way sync and toggleable raw JSON view |
 | Backup & Restore | Full Moodle quiz/course backup and restore support |
 
+## Screenshots
+
+| Interactive Lab Workspace | Cisco-like IOS CLI |
+|---|---|
+| ![NetLab quiz workspace](docs/screenshots/01-workspace-ospf.png) | ![Cisco-like IOS CLI](docs/screenshots/04-cli.png) |
+
+![L1–L7 Simulation Mode & Packet Verification](docs/screenshots/05-simulation-mode.png)
+
 ## Requirements & Installation
 
 - Moodle 4.5 to 5.3, PHP 8.2+
