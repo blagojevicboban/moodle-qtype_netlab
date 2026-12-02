@@ -25,12 +25,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'qtype_netlab';
-$plugin->version      = 2026120201;
+$plugin->version      = 2026120202;
 $plugin->requires     = 2024100700; // Moodle 4.5.
 $plugin->supported    = [405, 503];
-$plugin->maturity     = MATURITY_BETA;
-$plugin->release      = '0.2.0';
-$plugin->dependencies = ['filter_netlab' => 2026120201];
+$plugin->maturity     = MATURITY_STABLE;
+$plugin->release      = '0.3.0';
+$plugin->dependencies = ['filter_netlab' => 2026120202];
 $plugin->source       = 'https://github.com/blagojevicboban/moodle-qtype_netlab';
 $plugin->tracker      = 'https://github.com/blagojevicboban/moodle-qtype_netlab/issues';
 $plugin->documentation = 'https://github.com/blagojevicboban/moodle-qtype_netlab/blob/main/docs/TEACHER_GUIDE.md';
