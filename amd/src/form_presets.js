@@ -1,0 +1,110 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Helper for qtype_netlab editing form: auto-populates starter grading assertions
+ * when a teacher switches the base topology preset.
+ *
+ * @module     qtype_netlab/form_presets
+ * @copyright  2026 Boban Blagojevic
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/* eslint-disable camelcase, max-len */
+const PRESET_TESTS = {
+    troubleshooting_lab: [
+        {id: 'T1', type: 'interface', device: 'R1', iface: 'g0/1', expectUp: true, weight: 1, label: 'Enable R1 g0/1'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '192.168.20.10', expectSuccess: true, weight: 2, label: 'PC1 pings PC2'},
+    ],
+    troubleshooting_vlan: [
+        {id: 'T1', type: 'interface', device: 'SW2', iface: 'g0/1', expectUp: true, weight: 1, label: 'Enable trunk SW2 g0/1'},
+        {id: 'T2', type: 'vlan', device: 'SW2', vlanId: 10, expectPort: 'fa0/1', expectMode: 'access', weight: 1, label: 'Assign SW2 fa0/1 to VLAN 10'},
+        {id: 'T3', type: 'ping', src: 'PC1', dst: '10.10.0.2', expectSuccess: true, weight: 2, label: 'PC1 pings PC2 in VLAN 10'},
+    ],
+    basic_lan: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.20', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '192.168.1.30', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    static_routing: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.2.10', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+        {id: 'T2', type: 'traceroute', src: 'PC1', dst: '10.0.2.10', mustPassThrough: ['172.16.0.2'], weight: 1, label: 'Route passes via R2'},
+    ],
+    vlsm_three_subnets: [
+        {
+            id: 'T1',
+            type: 'vlsm',
+            parentCidr: '192.168.10.0/24',
+            requirements: [
+                {device: 'R1', iface: 'g0/0', minHosts: 50},
+                {device: 'R2', iface: 'g0/1', minHosts: 20},
+                {device: 'R1', iface: 'g0/1', minHosts: 2},
+            ],
+            weight: 2,
+            label: 'Non-overlapping VLSM allocation inside 192.168.10.0/24',
+        },
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '192.168.10.70', expectSuccess: true, weight: 1, label: 'PC-A pings PC-B'},
+    ],
+    vlan_trunk_two_switches: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.10.2', expectSuccess: true, weight: 1, label: 'Same VLAN (10) connectivity'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '10.0.10.3', expectSuccess: false, weight: 1, label: 'VLAN 10 isolated from VLAN 20'},
+    ],
+    router_on_a_stick: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.10.20.10', expectSuccess: true, weight: 2, label: 'Inter-VLAN ping PC1 -> PC2'},
+    ],
+    l3_switch_svi: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.20.10', expectSuccess: true, weight: 2, label: 'SVI Inter-VLAN ping'},
+    ],
+    stp_triangle: [
+        {id: 'T1', type: 'stp_root', device: 'SW1', expectRoot: true, weight: 1, label: 'SW1 is STP Root Bridge'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '10.0.0.20', expectSuccess: true, weight: 1, label: 'Loop-free L2 connectivity'},
+    ],
+    ospf_triangle: [
+        {id: 'T1', type: 'ospf_neighbor', device: 'R1', expectMinNeighbors: 2, weight: 1, label: 'R1 forms 2 FULL OSPF neighbors'},
+        {id: 'T2', type: 'traceroute', src: 'PC1', dst: '10.0.3.10', mustPassThrough: ['172.16.12.2'], weight: 2, label: 'OSPF prefers Gigabit path via R2'},
+    ],
+    nat_pat_isp: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '203.0.113.2', expectSuccess: true, weight: 1, label: 'PC1 reaches ISP'},
+        {id: 'T2', type: 'nat_active', device: 'R1', minTranslations: 1, weight: 1, label: 'R1 records PAT translation'},
+    ],
+    extended_acl_http: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.2.50', expectSuccess: true, weight: 1, label: 'ICMP ping permitted'},
+        {id: 'T2', type: 'http', src: 'PC1', host: '10.0.2.50', expectStatus: 0, weight: 2, label: 'HTTP blocked by Extended ACL'},
+    ],
+    dhcp_dns_http_acl: [
+        {id: 'T1', type: 'dhcp', client: 'PC1', expectSubnet: '10.0.1.0/24', weight: 1, label: 'PC1 gets DHCP lease via Relay'},
+        {id: 'T2', type: 'dns', src: 'PC1', hostname: 'www.tsp.edu.rs', expectValue: '10.0.2.50', weight: 1, label: 'DNS resolves www.tsp.edu.rs'},
+        {id: 'T3', type: 'http', src: 'PC1', host: 'www.tsp.edu.rs', expectStatus: 200, weight: 1, label: 'HTTP 200 OK from WebServer'},
+    ],
+    ipv6_dual_stack: [
+        {id: 'T1', type: 'ping6', src: 'PC1', dst: '2001:db8:2::10', expectSuccess: true, weight: 2, label: 'IPv6 ping PC1 -> PC2'},
+    ],
+};
+
+/**
+ * Bind preset dropdown to auto-fill starter grading tests when changed.
+ */
+export function init() {
+    const presetSel = document.getElementById('id_preset');
+    const testsArea = document.getElementById('id_gradingtests');
+    if (!presetSel || !testsArea) {
+        return;
+    }
+    presetSel.addEventListener('change', () => {
+        const sample = PRESET_TESTS[presetSel.value];
+        if (sample) {
+            testsArea.value = JSON.stringify(sample, null, 2);
+        }
+    });
+}

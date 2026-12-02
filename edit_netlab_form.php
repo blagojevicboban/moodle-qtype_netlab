@@ -38,6 +38,8 @@ class qtype_netlab_edit_form extends question_edit_form {
      * @param MoodleQuickForm $mform
      */
     protected function definition_inner($mform) {
+        global $PAGE;
+        $PAGE->requires->js_call_amd('qtype_netlab/form_presets', 'init');
         $presets = [
             'troubleshooting_lab' => get_string('preset_troubleshooting', 'qtype_netlab'),
             'troubleshooting_vlan' => get_string('preset_troubleshooting_vlan', 'qtype_netlab'),
