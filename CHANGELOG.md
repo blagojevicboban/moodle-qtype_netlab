@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.4.1 - 2026-12-02 (stable)
+- The workspace of a question attempt loads the translated texts of `filter_netlab` 0.4.1 before it is built; requires `filter_netlab` 0.4.1.
+
 ## 0.4.0 - 2026-12-02 (stable)
 - Added PHP server-side grading verifier (`qtype_netlab\local\verifier`) that re-evaluates static topology/config assertions directly in PHP and recomputes weighted fractions server-side to prevent forged client grades.
 - Added Visual Grading Test Builder (`qtype_netlab/test_builder`) above the JSON field supporting all 28 assertion types with two-way sync to raw JSON.

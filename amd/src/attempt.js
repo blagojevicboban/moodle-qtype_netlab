@@ -24,13 +24,14 @@
 
 import {NetLabWorkspace} from 'filter_netlab/ui/workspace';
 import {gradeTopology} from 'filter_netlab/grader';
+import {load as loadWorkspaceStrings} from 'filter_netlab/langload';
 
 /**
  * Mount the NetLab simulator for a single quiz question attempt.
  *
  * @param {object} config
  */
-export function init(config) {
+export async function init(config) {
     const mount = document.getElementById(config.containerId);
     const input = document.getElementById(config.inputId);
     if (!mount || !input) {
@@ -75,6 +76,7 @@ export function init(config) {
         });
     };
 
+    await loadWorkspaceStrings();
     const ws = new NetLabWorkspace(mount, {
         topology,
         preset: config.preset || 'troubleshooting_lab',
