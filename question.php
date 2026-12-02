@@ -18,13 +18,15 @@
  * NetLab question definition class.
  *
  * @package    qtype_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/question/type/questionbase.php');
+
+use qtype_netlab\local\verifier;
 
 /**
  * Represents a NetLab interactive networking question.
@@ -132,7 +134,7 @@ class qtype_netlab_question extends question_graded_automatically {
     }
 
     /**
-     * Grade student response using weighted assertion results (partial credit supported).
+     * Grade student response using server-side verified assertion results (partial credit supported).
      *
      * @param array $response
      * @return array
@@ -142,10 +144,16 @@ class qtype_netlab_question extends question_graded_automatically {
             return [0.0, question_state::$gradedwrong];
         }
         $data = self::decode_answer($response['answer']);
-        if (!$data || !isset($data['grade']['fraction'])) {
+        if (!$data) {
             return [0.0, question_state::$gradedwrong];
         }
-        $fraction = max(0.0, min(1.0, (float)$data['grade']['fraction']));
+        $tests = json_decode($this->gradingtests ?: '[]', true);
+        if (!is_array($tests) || count($tests) === 0) {
+            $fraction = max(0.0, min(1.0, (float)($data['grade']['fraction'] ?? 0.0)));
+            return [$fraction, question_state::graded_state_for_fraction($fraction)];
+        }
+        $verified = verifier::verify_and_grade($data, $tests);
+        $fraction = $verified['fraction'];
         return [$fraction, question_state::graded_state_for_fraction($fraction)];
     }
 
@@ -160,7 +168,8 @@ class qtype_netlab_question extends question_graded_automatically {
         if (!$data) {
             return get_string('noresponse', 'qtype_netlab');
         }
-        $g = $data['grade'];
+        $tests = json_decode($this->gradingtests ?: '[]', true);
+        $g = (is_array($tests) && count($tests) > 0) ? verifier::verify_and_grade($data, $tests) : $data['grade'];
         $passed = (int)($g['passedCount'] ?? 0);
         $total = (int)($g['totalCount'] ?? 0);
         $pct = round(((float)($g['fraction'] ?? 0.0)) * 100);

@@ -134,6 +134,7 @@ export function init() {
         const sample = PRESET_TESTS[presetSel.value];
         if (sample) {
             testsArea.value = JSON.stringify(sample, null, 2);
+            testsArea.dispatchEvent(new Event('change'));
         }
     });
 }

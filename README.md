@@ -1,24 +1,36 @@
-# NetLab Network Simulation (Moodle Question Type)
+# NetLab Network Simulation Question Type (`qtype_netlab`)
 
 [![Moodle Plugin CI](https://github.com/blagojevicboban/moodle-qtype_netlab/actions/workflows/ci.yml/badge.svg)](https://github.com/blagojevicboban/moodle-qtype_netlab/actions/workflows/ci.yml)
-[![Moodle](https://img.shields.io/badge/Moodle-4.5%20to%205.3-orange.svg)](https://moodle.org)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple.svg)](https://php.net)
-[![License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+![Moodle 4.5 - 5.3](https://img.shields.io/badge/Moodle-4.5%20--%205.3-orange)
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)
+![License GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue)
 
-**NetLab Network Simulation** (`qtype_netlab`) lets teachers create **auto-graded interactive computer networking tasks** in Moodle Quizzes with weighted partial credit.
+Auto-graded Moodle Quiz question type for computer networking labs (CCNA 1/2). Students build, configure, or troubleshoot a live network via GUI and Cisco-like IOS CLI and receive partial or full credit automatically with server-side grade verification.
 
-- Live demo: [https://demo.codelabedu.com/](https://demo.codelabedu.com/) · Portal: [https://codelabedu.com/](https://codelabedu.com/)
-- Documentation: [Teacher Guide (EN)](docs/TEACHER_GUIDE.md) · [Priručnik za nastavnike (SR)](docs/PRIRUCNIK_ZA_NASTAVNIKE.md)
+**Live demo:** https://demo.codelabedu.com
 
 ## Features
-- **14 Built-in Lab Presets** with automatic starter grading assertions in the question authoring form.
-- **Weighted Assertions & Partial Credit:** `ping`, `ping6`, `traceroute`, `http`, `dns`, `dhcp`, `interface`, `vlan`, `ospf_neighbor`, `stp_root`, `nat_active`, and non-overlapping **`vlsm`** subnetting checks.
-- **Full Attempt Review:** Teachers inspect each student's submitted topology and per-assertion pass/fail report.
-- **Moodle Backup & Restore** and GDPR Null Privacy Provider included.
 
-## Requirements & Companion Plugins
-- Requires [`moodle-filter_netlab`](https://github.com/blagojevicboban/moodle-filter_netlab).
-- Pairs with [`moodle-tiny_netlab`](https://github.com/blagojevicboban/moodle-tiny_netlab) for interactive lesson pages.
+| Feature | Description |
+|---|---|
+| 22 Built-in Lab Presets | One-click starter topologies and grading assertions (Troubleshooting, VLSM, VLAN/Trunk, RoaS, L3 SVI, STP, OSPF, NAT/PAT, ACL, DHCP/DNS/HTTP, IPv6, Wi-Fi, HSRP, EtherChannel, Port Security/SSH, RIPv2, eBGP, GRE, Sniffer/Ops) |
+| 28 Grading Assertion Types | Ping, Ping6, Traceroute, HTTP, DNS, DHCP, Interface, VLAN, VLSM, OSPF, STP Root, NAT Active/Config, HSRP, Wi-Fi, SSH, BGP, TFTP, Sniffer, `config_line`, ACL, Static Route, EtherChannel, Port Security, RIP Config, GRE Tunnel, Device Count, Link Count |
+| Server-side Verification | PHP verifier (`qtype_netlab\local\verifier`) re-evaluates static topology/config assertions on the server and recomputes weighted fractions to block forged client grades |
+| Visual Test Builder | Interactive row-based assertion editor above the JSON field with two-way sync and toggleable raw JSON view |
+| Backup & Restore | Full Moodle quiz/course backup and restore support |
+
+## Requirements & Installation
+
+- Moodle 4.5 to 5.3, PHP 8.2+
+- Required dependency: [filter_netlab](https://github.com/blagojevicboban/moodle-filter_netlab)
+- Install into `question/type/netlab`.
+
+## The NetLab Plugin Family
+
+- [filter_netlab](https://github.com/blagojevicboban/moodle-filter_netlab) — Core network simulator engine, workspace UI, IOS CLI, presets, and grader.
+- [tiny_netlab](https://github.com/blagojevicboban/moodle-tiny_netlab) — TinyMCE plugin for inserting and editing interactive NetLab topologies.
+- **qtype_netlab** (this plugin) — Auto-graded network simulation question type.
 
 ## License
-GNU GPL v3 or later.
+
+GNU GPL v3 or later. Copyright 2026 Boban Blagojević.

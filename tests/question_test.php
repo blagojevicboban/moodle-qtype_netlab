@@ -22,12 +22,13 @@ global $CFG;
 require_once($CFG->dirroot . '/question/type/netlab/question.php');
 
 /**
- * Unit tests for qtype_netlab_question grading and response handling.
+ * Unit tests for qtype_netlab_question grading, server-side verification, and anti-tampering.
  *
  * @package    qtype_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \qtype_netlab_question
+ * @covers     \qtype_netlab\local\verifier
  */
 final class question_test extends \advanced_testcase {
     /**
@@ -39,10 +40,42 @@ final class question_test extends \advanced_testcase {
         $q = new \qtype_netlab_question();
         $q->preset = 'troubleshooting_lab';
         $q->gradingtests = json_encode([
-            ['id' => 'T1', 'type' => 'interface', 'label' => 'Enable R1 g0/1', 'weight' => 1],
-            ['id' => 'T2', 'type' => 'ping', 'label' => 'PC1 pings PC2', 'weight' => 2],
+            [
+                'id' => 'T1', 'type' => 'interface', 'device' => 'R1', 'iface' => 'g0/1',
+                'expectUp' => true, 'label' => 'Enable R1 g0/1', 'weight' => 1,
+            ],
+            [
+                'id' => 'T2', 'type' => 'ping', 'src' => 'PC1', 'dst' => '192.168.20.10',
+                'label' => 'PC1 pings PC2', 'weight' => 2,
+            ],
         ]);
         return $q;
+    }
+
+    /**
+     * Build a minimal topology with R1 and PC1.
+     *
+     * @param bool $r1up
+     * @return array
+     */
+    private function make_topology(bool $r1up): array {
+        return [
+            'schema' => 'netlab/v1',
+            'devices' => [
+                [
+                    'id' => 'R1',
+                    'type' => 'router',
+                    'poweredOn' => true,
+                    'interfaces' => [
+                        ['name' => 'GigabitEthernet0/1', 'adminUp' => $r1up, 'ip' => '192.168.20.1', 'mask' => '255.255.255.0'],
+                    ],
+                ],
+                ['id' => 'PC1', 'type' => 'pc', 'poweredOn' => true, 'interfaces' => []],
+            ],
+            'links' => [
+                ['a' => 'R1', 'aIface' => 'GigabitEthernet0/1', 'b' => 'PC1', 'bIface' => 'FastEthernet0'],
+            ],
+        ];
     }
 
     /**
@@ -58,14 +91,22 @@ final class question_test extends \advanced_testcase {
     }
 
     /**
-     * Partial and full credit fractions map to the expected Moodle question states.
+     * Partial and full credit fractions are recomputed server-side from topology and verified results.
      */
     public function test_partial_and_full_grading(): void {
         $q = $this->make_question();
 
         $partial = json_encode([
-            'topology' => ['schema' => 'netlab/v1', 'devices' => [], 'links' => []],
-            'grade' => ['fraction' => 0.3333, 'passedCount' => 1, 'totalCount' => 2, 'results' => []],
+            'topology' => $this->make_topology(true),
+            'grade' => [
+                'fraction' => 0.3333,
+                'passedCount' => 1,
+                'totalCount' => 2,
+                'results' => [
+                    ['id' => 'T1', 'passed' => true, 'detail' => 'OK'],
+                    ['id' => 'T2', 'passed' => false, 'detail' => 'Timeout'],
+                ],
+            ],
         ]);
         $this->assertTrue($q->is_complete_response(['answer' => $partial]));
         [$pfrac, $pstate] = $q->grade_response(['answer' => $partial]);
@@ -74,11 +115,43 @@ final class question_test extends \advanced_testcase {
         $this->assertStringContainsString('1/2', $q->summarise_response(['answer' => $partial]));
 
         $full = json_encode([
-            'topology' => ['schema' => 'netlab/v1', 'devices' => [], 'links' => []],
-            'grade' => ['fraction' => 1.0, 'passedCount' => 2, 'totalCount' => 2, 'results' => []],
+            'topology' => $this->make_topology(true),
+            'grade' => [
+                'fraction' => 1.0,
+                'passedCount' => 2,
+                'totalCount' => 2,
+                'results' => [
+                    ['id' => 'T1', 'passed' => true, 'detail' => 'OK'],
+                    ['id' => 'T2', 'passed' => true, 'detail' => 'Ping OK'],
+                ],
+            ],
         ]);
         [$ffrac, $fstate] = $q->grade_response(['answer' => $full]);
         $this->assertEquals(1.0, $ffrac);
         $this->assertEquals(\question_state::$gradedright, $fstate);
+    }
+
+    /**
+     * Server-side verifier rejects forged client fraction when topology does not satisfy assertions.
+     */
+    public function test_rejects_forged_client_fraction(): void {
+        $q = $this->make_question();
+
+        $forged = json_encode([
+            'topology' => $this->make_topology(false),
+            'grade' => [
+                'fraction' => 1.0,
+                'passedCount' => 2,
+                'totalCount' => 2,
+                'results' => [
+                    ['id' => 'T1', 'passed' => true, 'detail' => 'Forged'],
+                    ['id' => 'T2', 'passed' => false, 'detail' => 'Failed'],
+                ],
+            ],
+        ]);
+
+        [$frac, $state] = $q->grade_response(['answer' => $forged]);
+        $this->assertEquals(0.0, $frac);
+        $this->assertEquals(\question_state::$gradedwrong, $state);
     }
 }

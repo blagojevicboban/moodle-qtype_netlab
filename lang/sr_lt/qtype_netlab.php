@@ -25,6 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['allowtopologyedit'] = 'Dozvoli učenicima dodavanje/brisanje uređaja i kablova';
+$string['builder_addtest'] = '+ Dodaj test za ocenjivanje';
+$string['builder_labelplaceholder'] = 'Opis testa';
+$string['builder_remove'] = 'Ukloni';
+$string['builder_togglejson'] = 'Prikaži/sakrij JSON';
+$string['builder_weight'] = 'Težina';
 $string['gradingtests'] = 'Testovi za automatsko ocenjivanje (JSON)';
 $string['initialtopology'] = 'Prilagođena početna topologija (netlab/v1 JSON, opciono)';
 $string['noresponse'] = 'Mrežna konfiguracija nije predata';

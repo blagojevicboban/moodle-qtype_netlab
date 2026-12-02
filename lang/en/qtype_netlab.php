@@ -25,6 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['allowtopologyedit'] = 'Allow students to add/remove devices and cables';
+$string['builder_addtest'] = '+ Add grading test';
+$string['builder_labelplaceholder'] = 'Test description';
+$string['builder_remove'] = 'Remove';
+$string['builder_togglejson'] = 'Toggle raw JSON';
+$string['builder_weight'] = 'Weight';
 $string['gradingtests'] = 'Grading assertions (JSON)';
 $string['initialtopology'] = 'Custom initial topology (netlab/v1 JSON, optional)';
 $string['noresponse'] = 'No network configuration submitted';

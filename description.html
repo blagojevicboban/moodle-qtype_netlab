@@ -1,7 +1,21 @@
-<p><strong>NetLab Network Simulation Question Type</strong> lets teachers create auto-graded, interactive computer networking tasks in Moodle Quizzes with partial credit.</p>
+<p>Auto-graded Moodle Quiz question type for computer networking labs (CCNA 1/2). Students build, configure, or troubleshoot a live network via GUI and Cisco-like IOS CLI with partial credit and server-side grade verification.</p>
+<p><strong>Live demo:</strong> <a href="https://demo.codelabedu.com">https://demo.codelabedu.com</a></p>
+<p><strong>What's New in v0.4.0</strong></p>
 <ul>
-  <li><strong>Task types:</strong> Network building &amp; configuration, troubleshooting broken networks, VLSM/CIDR subnetting validation, and end-to-end protocol verification.</li>
-  <li><strong>Weighted assertions:</strong> <code>ping</code>, <code>ping6</code>, <code>traceroute</code>, <code>http</code>, <code>dns</code>, <code>dhcp</code>, interface state, VLAN/trunk, OSPF neighbors, STP Root Bridge, NAT translations, and non-overlapping VLSM checks.</li>
-  <li><strong>Full review:</strong> Teachers can inspect each student's submitted topology and per-assertion breakdown.</li>
-  <li>Requires <strong>filter_netlab</strong>.</li>
+<li><strong>Server-side grade verification:</strong> PHP verifier re-evaluates static topology and configuration assertions on the server and recomputes weighted scores to block forged client grades.</li>
+<li><strong>Visual test builder:</strong> Add, edit, and weight any of the 28 grading assertion types visually without writing raw JSON (two-way synced with raw JSON view).</li>
+<li><strong>10 new check types:</strong> <code>config_line</code>, ACL, static route, EtherChannel, port security, RIP config, NAT config, GRE tunnel, device count, and link count.</li>
 </ul>
+<p><strong>Key Features</strong></p>
+<ul>
+<li><strong>22 built-in lab presets:</strong> One-click starter topologies and grading assertions covering troubleshooting, VLSM, VLAN/Trunk, Router-on-a-Stick, L3 SVI, STP, OSPF, EIGRP, RIPv2, eBGP, NAT/PAT, ACLs, DHCP/DNS/HTTP, IPv6, Wi-Fi, HSRP, EtherChannel, Port Security, GRE, and Sniffer.</li>
+<li><strong>Full quiz lifecycle:</strong> Automatic partial credit, review breakdown per assertion, and full Moodle backup and restore support.</li>
+</ul>
+<p><strong>The NetLab Plugin Family</strong></p>
+<ul>
+<li><strong>NetLab Network Simulator Filter</strong> (<code>filter_netlab</code>) — Core simulator engine, IOS CLI, and workspace.</li>
+<li><strong>Tiny NetLab Network Simulator</strong> (<code>tiny_netlab</code>) — TinyMCE editor integration.</li>
+<li><strong>NetLab Network Simulation Question Type</strong> (<code>qtype_netlab</code>, this plugin) — Auto-graded network lab questions.</li>
+</ul>
+<p><strong>Requirements</strong></p>
+<p>Moodle 4.5 to 5.3, PHP 8.2+, and <code>filter_netlab</code> installed and enabled.</p>
