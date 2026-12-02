@@ -62,6 +62,14 @@ class qtype_netlab_edit_form extends question_edit_form {
             'ebgp_two_as' => get_string('preset_ebgp', 'qtype_netlab'),
             'gre_tunnel_isp' => get_string('preset_gre', 'qtype_netlab'),
             'syslog_tftp_mail_sniffer' => get_string('preset_ops_sniffer', 'qtype_netlab'),
+            'eigrp_triangle' => get_string('preset_eigrp', 'qtype_netlab'),
+            'standard_acl' => get_string('preset_std_acl', 'qtype_netlab'),
+            'static_nat_dmz' => get_string('preset_static_nat', 'qtype_netlab'),
+            'cdp_lldp_discovery' => get_string('preset_cdp_lldp', 'qtype_netlab'),
+            'ospfv3_ipv6' => get_string('preset_ospfv3', 'qtype_netlab'),
+            'inter_vlan_traditional' => get_string('preset_intervlan', 'qtype_netlab'),
+            'vrrp_failover' => get_string('preset_vrrp', 'qtype_netlab'),
+            'capstone_school' => get_string('preset_school', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');

@@ -119,6 +119,34 @@ const PRESET_TESTS = {
         {id: 'T1', type: 'ping', src: 'PC1', dst: '10.60.0.50', expectSuccess: true, weight: 1, label: 'PC1 reaches OpsServer'},
         {id: 'T2', type: 'sniffer_captured', device: 'SNF', minPackets: 2, weight: 1, label: 'Sniffer1 captures traffic'},
     ],
+    eigrp_triangle: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.3.10', expectSuccess: true, weight: 2, label: 'PC1 pings PC3 over EIGRP routes'},
+    ],
+    standard_acl: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.2.50', expectSuccess: true, weight: 1, label: 'The admin PC reaches the server'},
+        {id: 'T2', type: 'ping', src: 'PC2', dst: '10.0.2.50', expectSuccess: false, weight: 1, label: 'The student PC is blocked by the standard ACL'},
+    ],
+    static_nat_dmz: [
+        {id: 'T1', type: 'http', src: 'EXT', host: '203.0.113.10', expectStatus: 200, weight: 2, label: 'EXT opens the web server through static NAT'},
+    ],
+    cdp_lldp_discovery: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.0.2', expectSuccess: true, weight: 1, label: 'PC1 reaches R2 through both switches'},
+    ],
+    ospfv3_ipv6: [
+        {id: 'T1', type: 'ping6', src: 'PC1', dst: '2001:db8:2::10', expectSuccess: true, weight: 2, label: 'IPv6 ping PC1 -> PC2 over OSPFv3'},
+    ],
+    inter_vlan_traditional: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.10.20.10', expectSuccess: true, weight: 2, label: 'Inter-VLAN ping PC1 -> PC2'},
+    ],
+    vrrp_failover: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '10.0.100.50', expectSuccess: true, weight: 2, label: 'PC1 reaches CoreSrv through the VRRP gateway'},
+    ],
+    capstone_school: [
+        {id: 'T1', type: 'dhcp', client: 'STU1', expectSubnet: '10.0.10.0/24', weight: 1, label: 'The student PC gets a VLAN 10 lease'},
+        {id: 'T2', type: 'dhcp', client: 'TEA1', expectSubnet: '10.0.20.0/24', weight: 1, label: 'The teacher PC gets a VLAN 20 lease'},
+        {id: 'T3', type: 'ping', src: 'TEA1', dst: '10.0.30.50', expectSuccess: true, weight: 1, label: 'Teachers reach the school server'},
+        {id: 'T4', type: 'ping', src: 'STU1', dst: '203.0.113.2', expectSuccess: true, weight: 1, label: 'Students reach the Internet through PAT'},
+    ],
 };
 
 /**
