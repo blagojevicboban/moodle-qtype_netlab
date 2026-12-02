@@ -24,7 +24,7 @@ If you work with Claude Code, the skill in `.claude/skills/netlab-contributing/`
   texts in `filter_netlab` are `str('ui_<name>')` from `amd/src/strings.js` plus the same key in the three lang files
   (`tests/js/strings.test.mjs` checks it); the output of the simulated devices stays English.
 - No larger HTML built in JavaScript (use Mustache templates or `createElement` with `textContent`).
-- No dynamic `import('./...')` inside `amd/src/`.
+- No dynamic `import('./...')` inside `amd/src/`, and no `.js` at the end of a relative import (RequireJS would request it as a URL).
 - New grading check types must be added in both `filter_netlab/amd/src/grader.js` (with tests) and `qtype_netlab`
   (server-side verification, question form, visual test builder, strings).
 - Privacy API, backup and restore, capability checks as expected by the Moodle Plugins directory reviewers.

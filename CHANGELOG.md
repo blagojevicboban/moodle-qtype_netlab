@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.4.2 - 2026-12-02 (stable)
+- Requires `filter_netlab` 0.4.2, which fixes the loading of the workspace in Moodle.
+
 ## 0.4.1 - 2026-12-02 (stable)
 - The workspace of a question attempt loads the translated texts of `filter_netlab` 0.4.1 before it is built; requires `filter_netlab` 0.4.1.
 
