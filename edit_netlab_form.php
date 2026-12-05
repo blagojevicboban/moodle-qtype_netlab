@@ -70,6 +70,12 @@ class qtype_netlab_edit_form extends question_edit_form {
             'inter_vlan_traditional' => get_string('preset_intervlan', 'qtype_netlab'),
             'vrrp_failover' => get_string('preset_vrrp', 'qtype_netlab'),
             'capstone_school' => get_string('preset_school', 'qtype_netlab'),
+            'tcp_handshake' => get_string('preset_tcp_handshake', 'qtype_netlab'),
+            'udp_dns' => get_string('preset_udp_dns', 'qtype_netlab'),
+            'subnet_fixed' => get_string('preset_subnet_fixed', 'qtype_netlab'),
+            'subnet_vlsm_personal' => get_string('preset_subnet_vlsm_personal', 'qtype_netlab'),
+            'ipv4_classes' => get_string('preset_ipv4_classes', 'qtype_netlab'),
+            'public_private_nat' => get_string('preset_public_private_nat', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');
@@ -98,6 +104,7 @@ class qtype_netlab_edit_form extends question_edit_form {
         $mform->addElement('textarea', 'gradingtests', get_string('gradingtests', 'qtype_netlab'), ['rows' => 8, 'cols' => 70]);
         $mform->setType('gradingtests', PARAM_RAW);
         $mform->setDefault('gradingtests', $defaulttests);
+        $mform->addElement('static', 'personalvalues', '', get_string('personalvalues', 'qtype_netlab'));
 
         $this->add_combined_feedback_fields(true);
         $this->add_interactive_settings(true, true);

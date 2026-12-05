@@ -167,7 +167,51 @@ const TEST_SCHEMAS = {
     vlsm: [
         {key: 'parentCidr', placeholder: '192.168.10.0/24'},
     ],
+    'vlsm_plan': [
+        {key: 'base', placeholder: '10.20.0.0/22'},
+        {key: 'subnets', kind: 'json', placeholder: '[{"hosts":50,"devices":["R1:g0/0","PC1"]}]'},
+        {key: 'fixedPrefix', kind: 'number'},
+    ],
+    'ip_class': [
+        {key: 'device', placeholder: 'PC1'},
+        {key: 'ipClass', placeholder: 'B'},
+        {key: 'scope', placeholder: 'private'},
+    ],
 };
+
+/**
+ * Text shown in the input of a field.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
+function fieldText(value) {
+    if (value === undefined) {
+        return '';
+    }
+    return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+
+/**
+ * Value stored in the test for the text of an input. Unfinished JSON is kept as text until it parses.
+ *
+ * @param {string} kind
+ * @param {string} raw
+ * @returns {*}
+ */
+function fieldValue(kind, raw) {
+    if (kind === 'number') {
+        return Number(raw);
+    }
+    if (kind === 'json') {
+        try {
+            return JSON.parse(raw);
+        } catch (e) {
+            return raw;
+        }
+    }
+    return raw;
+}
 
 /**
  * Create a DOM node cleanly without innerHTML.
@@ -331,7 +375,7 @@ export async function init() {
                     const lbl = el('label', {className: 'small mr-2 mb-0'}, [cb, field.key]);
                     paramsWrap.appendChild(lbl);
                 } else {
-                    const val = t[field.key] !== undefined ? String(t[field.key]) : '';
+                    const val = fieldText(t[field.key]);
                     const inp = el('input', {
                         className: 'form-control form-control-sm mr-1 mb-1',
                         attrs: {
@@ -346,7 +390,7 @@ export async function init() {
                                 if (raw === '') {
                                     delete tests[idx][field.key];
                                 } else {
-                                    tests[idx][field.key] = field.kind === 'number' ? Number(raw) : raw;
+                                    tests[idx][field.key] = fieldValue(field.kind, raw);
                                 }
                                 syncToTextarea();
                             },
