@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/question/type/questionbase.php');
 
+use qtype_netlab\local\personal;
 use qtype_netlab\local\verifier;
 
 /**
@@ -68,6 +69,47 @@ class qtype_netlab_question extends question_graded_automatically {
 
     /** @var int Whether to show the number of correct parts. */
     public $shownumcorrect;
+
+    /**
+     * Choose the personal values of a new attempt.
+     *
+     * @param question_attempt_step $step
+     * @param int $variant
+     */
+    public function start_attempt(question_attempt_step $step, $variant) {
+        $seed = random_int(1, 999999999);
+        $step->set_qt_var('_seed', $seed);
+        $this->personalise($seed);
+    }
+
+    /**
+     * Restore the personal values of an existing attempt.
+     *
+     * @param question_attempt_step $step
+     */
+    public function apply_attempt_state(question_attempt_step $step) {
+        $seed = $step->get_qt_var('_seed');
+        if ($seed !== null) {
+            $this->personalise((int)$seed);
+        }
+    }
+
+    /**
+     * Replace the placeholders of the texts, the initial topology and the grading assertions.
+     *
+     * @param int $seed
+     */
+    protected function personalise(int $seed): void {
+        $texts = personal::expand([
+            'questiontext' => (string)$this->questiontext,
+            'generalfeedback' => (string)$this->generalfeedback,
+            'initialtopology' => (string)$this->initialtopology,
+            'gradingtests' => (string)$this->gradingtests,
+        ], $seed);
+        foreach ($texts as $property => $text) {
+            $this->$property = $text;
+        }
+    }
 
     /**
      * Expected response variable carrying serialized topology + deterministic grade report.

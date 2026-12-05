@@ -166,7 +166,7 @@ class verifier {
      * @param string $ifacename
      * @return array|null
      */
-    private static function find_interface(array $dev, string $ifacename): ?array {
+    public static function find_interface(array $dev, string $ifacename): ?array {
         $canon = self::canonical_interface_name($ifacename);
         $ifaces = $dev['interfaces'] ?? [];
         if (!is_array($ifaces)) {
@@ -199,12 +199,13 @@ class verifier {
             if (!is_array($link)) {
                 continue;
             }
-            $a = (string)($link['a'] ?? ($link['from'] ?? ''));
-            $b = (string)($link['b'] ?? ($link['to'] ?? ''));
-            $ai = self::canonical_interface_name((string)($link['aIface'] ?? ($link['fromIface'] ?? '')));
-            $bi = self::canonical_interface_name((string)($link['bIface'] ?? ($link['toIface'] ?? '')));
-            if (($a === $devid && strcasecmp($ai, $canoniface) === 0) || ($b === $devid && strcasecmp($bi, $canoniface) === 0)) {
-                return true;
+            foreach ([['a', 'from', 'aIface', 'fromIface'], ['b', 'to', 'bIface', 'toIface']] as [$short, $long, $port, $other]) {
+                // A netlab/v1 link writes each end as "device:interface"; older answers keep two separate keys.
+                $end = explode(':', (string)($link[$short] ?? ($link[$long] ?? '')), 2);
+                $name = self::canonical_interface_name($end[1] ?? (string)($link[$port] ?? ($link[$other] ?? '')));
+                if ($end[0] === $devid && strcasecmp($name, $canoniface) === 0) {
+                    return true;
+                }
             }
         }
         return false;
@@ -246,6 +247,10 @@ class verifier {
                 return self::eval_link_count($test, $links);
             case 'tftp_file':
                 return self::eval_tftp_file($test, $devices);
+            case 'vlsm_plan':
+                return address_plan::evaluate($test, $devices);
+            case 'ip_class':
+                return address_plan::evaluate_class($test, $devices);
             default:
                 return self::verify_dynamic_client_result($test, $devices, $clientres);
         }
@@ -592,7 +597,7 @@ class verifier {
         $ctype = $test['cableType'] ?? '';
         $count = 0;
         foreach ($links as $l) {
-            if ($ctype === '' || ($l['cableType'] ?? '') === $ctype) {
+            if ($ctype === '' || ($l['cable'] ?? ($l['cableType'] ?? '')) === $ctype) {
                 $count++;
             }
         }

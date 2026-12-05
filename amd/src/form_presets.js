@@ -147,6 +147,32 @@ const PRESET_TESTS = {
         {id: 'T3', type: 'ping', src: 'TEA1', dst: '10.0.30.50', expectSuccess: true, weight: 1, label: 'Teachers reach the school server'},
         {id: 'T4', type: 'ping', src: 'STU1', dst: '203.0.113.2', expectSuccess: true, weight: 1, label: 'Students reach the Internet through PAT'},
     ],
+    tcp_handshake: [
+        {id: 'T1', type: 'http', src: 'PC1', host: '192.168.1.100', expectStatus: 200, weight: 1, label: 'PC1 opens the web page over TCP'},
+    ],
+    udp_dns: [
+        {id: 'T1', type: 'dns', src: 'PC1', hostname: 'www.skola.rs', expectValue: '192.168.1.100', weight: 1, label: 'PC1 resolves the name over UDP'},
+    ],
+    subnet_fixed: [
+        {id: 'T1', type: 'vlsm_plan', base: '192.168.50.0/24', fixedPrefix: 26, subnets: [{hosts: 50, devices: ['R1:g0/0', 'PC1']}, {hosts: 50, devices: ['R1:g0/1', 'PC2']}], weight: 2, label: 'Two /26 subnets of 192.168.50.0/24'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: 'PC2', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+    ],
+    subnet_vlsm_personal: [
+        {id: 'T1', type: 'vlsm_plan', base: '{net:base/22}', subnets: [{hosts: '{num:a:130-250}', devices: ['R1:g0/0', 'PC1']}, {hosts: '{num:b:70-120}', devices: ['R1:g0/1', 'PC2']}, {hosts: '{num:c:20-60}', devices: ['R1:g0/2', 'PC3']}], weight: 3, label: 'VLSM plan inside {net:base} for {num:a}, {num:b} and {num:c} hosts'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: 'PC3', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    ipv4_classes: [
+        {id: 'T1', type: 'ip_class', device: 'PC-A1', ipClass: 'A', scope: 'private', mask: '255.0.0.0', weight: 1, label: 'PC-A1 has a private class A address'},
+        {id: 'T2', type: 'ping', src: 'PC-A1', dst: 'PC-A2', expectSuccess: true, weight: 1, label: 'The class A pair talks'},
+        {id: 'T3', type: 'ip_class', device: 'PC-B1', ipClass: 'B', scope: 'private', mask: '255.255.0.0', weight: 1, label: 'PC-B1 has a private class B address'},
+        {id: 'T4', type: 'ping', src: 'PC-B1', dst: 'PC-B2', expectSuccess: true, weight: 1, label: 'The class B pair talks'},
+        {id: 'T5', type: 'ip_class', device: 'PC-C1', ipClass: 'C', scope: 'private', mask: '255.255.255.0', weight: 1, label: 'PC-C1 has a private class C address'},
+        {id: 'T6', type: 'ping', src: 'PC-C1', dst: 'PC-C2', expectSuccess: true, weight: 1, label: 'The class C pair talks'},
+    ],
+    public_private_nat: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '203.0.113.2', expectSuccess: true, weight: 2, label: 'PC1 reaches the ISP through PAT'},
+        {id: 'T2', type: 'nat_config', device: 'R1', expectOverload: true, weight: 1, label: 'PAT is configured on R1'},
+    ],
 };
 
 /**
