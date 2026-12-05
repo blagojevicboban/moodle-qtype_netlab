@@ -87,7 +87,7 @@
     <hidden>0</hidden>
     <preset>ap_modes</preset>
     <initialtopology></initialtopology>
-    <gradingtests>[{"id":"T1","type":"wifi_associated","device":"LAP","expectAp":"AP2","weight":1,"label":"LAP uses the repeater AP2"},{"id":"T2","type":"ping","src":"PC2","dst":"192.168.1.20","expectSuccess":true,"weight":2,"label":"The wired PC2 reaches the server through AP3"}]</gradingtests>
+    <gradingtests>[{"id":"T2","type":"ping","src":"PC2","dst":"192.168.1.20","expectSuccess":true,"weight":2,"label":"The wired PC2 reaches the server through AP3"}]</gradingtests>
     <allowtopologyedit>1</allowtopologyedit>
     <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
     <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>

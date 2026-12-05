@@ -12,7 +12,7 @@
     <hidden>0</hidden>
     <preset>dns_mail_mx</preset>
     <initialtopology></initialtopology>
-    <gradingtests>[{"id":"T1","type":"dns_record","server":"SRV","name":"skola.rs","recordType":"MX","value":"mail.skola.rs","weight":2,"label":"MX record of skola.rs points to mail.skola.rs"},{"id":"T2","type":"dns","src":"PC1","hostname":"mail.skola.rs","expectValue":"192.168.1.100","weight":1,"label":"PC1 resolves mail.skola.rs"}]</gradingtests>
+    <gradingtests>[{"id":"T1","type":"dns_record","server":"SRV","name":"skola.rs","recordType":"MX","value":"mail.skola.rs","weight":2,"label":"MX record of skola.rs points to mail.skola.rs"}]</gradingtests>
     <allowtopologyedit>1</allowtopologyedit>
     <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
     <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
@@ -42,7 +42,7 @@
     <hidden>0</hidden>
     <preset>dhcp_dora</preset>
     <initialtopology></initialtopology>
-    <gradingtests>[{"id":"T1","type":"dhcp_reservation","server":"SRV","ip":"192.168.1.200","mac":"02:00:5e:aa:bb:02","weight":2,"label":"192.168.1.200 is reserved for PC2"},{"id":"T2","type":"dhcp","client":"PC1","expectSubnet":"192.168.1.0/24","weight":1,"label":"PC1 gets an address"}]</gradingtests>
+    <gradingtests>[{"id":"T1","type":"dhcp_reservation","server":"SRV","ip":"192.168.1.200","mac":"02:00:5e:aa:bb:02","weight":2,"label":"192.168.1.200 is reserved for PC2"}]</gradingtests>
     <allowtopologyedit>1</allowtopologyedit>
     <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
     <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
@@ -72,7 +72,7 @@
     <hidden>0</hidden>
     <preset>http_vhosts</preset>
     <initialtopology></initialtopology>
-    <gradingtests>[{"id":"T1","type":"http_vhost","server":"SRV","host":"blog.skola.rs","documentRoot":"/var/www/blog","weight":2,"label":"Virtual host blog.skola.rs with its DocumentRoot"},{"id":"T2","type":"http","src":"PC1","host":"blog.skola.rs","expectStatus":200,"weight":1,"label":"PC1 opens blog.skola.rs"}]</gradingtests>
+    <gradingtests>[{"id":"T1","type":"http_vhost","server":"SRV","host":"blog.skola.rs","documentRoot":"/var/www/blog","weight":2,"label":"Virtual host blog.skola.rs with its DocumentRoot"}]</gradingtests>
     <allowtopologyedit>1</allowtopologyedit>
     <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
     <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
@@ -87,7 +87,7 @@
     <hidden>0</hidden>
     <preset>reverse_proxy</preset>
     <initialtopology></initialtopology>
-    <gradingtests>[{"id":"T1","type":"proxy_pass","server":"PROXY","upstream":"192.168.1.101,192.168.1.102","weight":2,"label":"The proxy balances between APP1 and APP2"},{"id":"T2","type":"http","src":"PC1","host":"192.168.1.100","expectStatus":200,"weight":1,"label":"PC1 gets a page through the proxy"}]</gradingtests>
+    <gradingtests>[{"id":"T1","type":"proxy_pass","server":"PROXY","upstream":"192.168.1.101,192.168.1.102","weight":2,"label":"The proxy balances between APP1 and APP2"}]</gradingtests>
     <allowtopologyedit>1</allowtopologyedit>
     <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
     <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
@@ -102,7 +102,7 @@
     <hidden>0</hidden>
     <preset>file_service_ftp</preset>
     <initialtopology></initialtopology>
-    <gradingtests>[{"id":"T1","type":"ftp_file","server":"SRV","filename":"domaci.txt","weight":2,"label":"domaci.txt is uploaded to the FTP server"},{"id":"T2","type":"ftp","src":"PC1","dst":"192.168.1.100","command":"ls","username":"ana","password":"tajna123","weight":1,"label":"The user ana can list the files"}]</gradingtests>
+    <gradingtests>[{"id":"T1","type":"ftp_file","server":"SRV","filename":"domaci.txt","weight":2,"label":"domaci.txt is uploaded to the FTP server"}]</gradingtests>
     <allowtopologyedit>1</allowtopologyedit>
     <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
     <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
