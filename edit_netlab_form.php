@@ -95,6 +95,11 @@ class qtype_netlab_edit_form extends question_edit_form {
             'http_load_test' => get_string('preset_http_load_test', 'qtype_netlab'),
             'file_service_ftp' => get_string('preset_file_service_ftp', 'qtype_netlab'),
             'email_imap' => get_string('preset_email_imap', 'qtype_netlab'),
+            'vm_network_modes' => get_string('preset_vm_network_modes', 'qtype_netlab'),
+            'vm_bridged_service' => get_string('preset_vm_bridged_service', 'qtype_netlab'),
+            'vm_nat_forward' => get_string('preset_vm_nat_forward', 'qtype_netlab'),
+            'vm_internal_lab' => get_string('preset_vm_internal_lab', 'qtype_netlab'),
+            'vm_vs_container' => get_string('preset_vm_vs_container', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');

@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Server check of the service settings of a submitted topology.
+ * Server check of the service and virtual machine settings of a submitted topology.
  *
  * @package    qtype_netlab
  * @copyright  2026 Boban Blagojevic

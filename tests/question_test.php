@@ -297,4 +297,25 @@ final class question_test extends \advanced_testcase {
         );
         $this->assertSame([true, true, true, true, true, false, false], array_column($grade['results'], 'passed'));
     }
+
+    /**
+     * Network mode and forwarded ports of virtual machines are read from the submitted topology.
+     *
+     * @covers \qtype_netlab\local\verifier::verify_and_grade
+     */
+    public function test_virtual_machine_settings_are_checked_on_the_server(): void {
+        $devices = [['id' => 'WEB', 'vm' => ['host' => 'HV', 'mode' => 'nat', 'forwards' => [['hostPort' => 8080, 'port' => 80]]]]];
+        $tests = [
+            ['id' => 'T1', 'type' => 'vm_network', 'vm' => 'WEB', 'mode' => 'nat', 'kind' => 'vm'],
+            ['id' => 'T2', 'type' => 'vm_forward', 'vm' => 'WEB', 'hostPort' => 8080],
+            ['id' => 'T3', 'type' => 'vm_network', 'vm' => 'WEB', 'mode' => 'bridged'],
+            ['id' => 'T4', 'type' => 'vm_forward', 'vm' => 'WEB', 'hostPort' => 8081],
+        ];
+        $claimed = ['results' => [['id' => 'T3', 'passed' => true], ['id' => 'T4', 'passed' => true]]];
+        $grade = \qtype_netlab\local\verifier::verify_and_grade(
+            ['topology' => ['devices' => $devices, 'links' => []], 'grade' => $claimed],
+            $tests
+        );
+        $this->assertSame([true, true, false, false], array_column($grade['results'], 'passed'));
+    }
 }

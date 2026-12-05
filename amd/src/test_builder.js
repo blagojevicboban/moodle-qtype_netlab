@@ -221,6 +221,17 @@ const TEST_SCHEMAS = {
         {key: 'mode', placeholder: 'passive'},
         {key: 'expectSuccess', kind: 'bool', defaultVal: true},
     ],
+    'vm_network': [
+        {key: 'vm', placeholder: 'WEB'},
+        {key: 'mode', placeholder: 'bridged'},
+        {key: 'network', placeholder: 'lab'},
+        {key: 'kind', placeholder: 'vm'},
+    ],
+    'vm_forward': [
+        {key: 'vm', placeholder: 'WEB'},
+        {key: 'hostPort', kind: 'number', defaultVal: 8080},
+        {key: 'port', kind: 'number', defaultVal: 80},
+    ],
     'load_test': [
         {key: 'src', placeholder: 'PC1'},
         {key: 'url', placeholder: 'http://192.168.1.100/'},
