@@ -100,6 +100,12 @@ class qtype_netlab_edit_form extends question_edit_form {
             'vm_nat_forward' => get_string('preset_vm_nat_forward', 'qtype_netlab'),
             'vm_internal_lab' => get_string('preset_vm_internal_lab', 'qtype_netlab'),
             'vm_vs_container' => get_string('preset_vm_vs_container', 'qtype_netlab'),
+            'firewall_dmz' => get_string('preset_firewall_dmz', 'qtype_netlab'),
+            'port_scan_ids' => get_string('preset_port_scan_ids', 'qtype_netlab'),
+            'arp_mitm' => get_string('preset_arp_mitm', 'qtype_netlab'),
+            'dhcp_snooping' => get_string('preset_dhcp_snooping', 'qtype_netlab'),
+            'proxy_filter' => get_string('preset_proxy_filter', 'qtype_netlab'),
+            'wifi_hardening' => get_string('preset_wifi_hardening', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');

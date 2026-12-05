@@ -266,6 +266,32 @@ const PRESET_TESTS = {
         {id: 'T2', type: 'vm_forward', vm: 'WEB2', hostPort: 8082, port: 80, weight: 1, label: 'web2 is published on port 8082'},
         {id: 'T3', type: 'http', src: 'PC1', host: '192.168.1.20:8082', expectStatus: 200, weight: 1, label: 'PC1 opens web2 through the host'},
     ],
+    firewall_dmz: [
+        {id: 'T1', type: 'http', src: 'OUT', host: '172.16.0.10', expectStatus: 200, weight: 2, label: 'The outside opens the web server in the DMZ'},
+        {id: 'T2', type: 'ping', src: 'OUT', dst: '192.168.1.10', expectSuccess: false, weight: 1, label: 'The outside does not reach the inside network'},
+        {id: 'T3', type: 'port_zone', device: 'FW', iface: 'g0/2', zone: 'dmz', weight: 1, label: 'The port to the web server is in the DMZ'},
+    ],
+    port_scan_ids: [
+        {id: 'T1', type: 'ids_enabled', device: 'SW1', weight: 1, label: 'The IDS of SW1 is on'},
+        {id: 'T2', type: 'port_scan', attacker: 'KALI', target: '192.168.1.20', ids: 'SW1', expectDetected: true, weight: 1, label: 'A scan of the server is detected'},
+    ],
+    arp_mitm: [
+        {id: 'T1', type: 'arp_inspection', device: 'SW1', weight: 1, label: 'ARP inspection is on'},
+        {id: 'T2', type: 'arp_attack', attacker: 'KALI', victim: '192.168.1.10', gateway: '192.168.1.1', expectSuccess: false, weight: 2, label: 'ARP spoofing of PC1 fails'},
+        {id: 'T3', type: 'ping', src: 'PC1', dst: '192.168.1.1', expectSuccess: true, weight: 1, label: 'PC1 still reaches the gateway'},
+    ],
+    dhcp_snooping: [
+        {id: 'T1', type: 'dhcp_snooping', device: 'SW1', trustedPort: 'FastEthernet0/3', weight: 2, label: 'Snooping trusts only the port of the real server'},
+        {id: 'T2', type: 'dhcp', client: 'PC1', expectSubnet: '192.168.1.0/24', weight: 1, label: 'PC1 gets an address'},
+    ],
+    proxy_filter: [
+        {id: 'T1', type: 'proxy_block', server: 'PROXY', domain: 'www.igre.rs', weight: 2, label: 'The proxy blocks igre.rs'},
+        {id: 'T2', type: 'http', src: 'PC1', host: 'www.skola.rs', expectStatus: 200, weight: 1, label: 'PC1 opens the school site'},
+    ],
+    wifi_hardening: [
+        {id: 'T1', type: 'wifi_security', device: 'AP', security: 'wpa2', weight: 2, label: 'The access point uses WPA2'},
+        {id: 'T2', type: 'ping', src: 'LAP', dst: '192.168.1.20', expectSuccess: true, weight: 1, label: 'The laptop still reaches the server'},
+    ],
 };
 
 /**

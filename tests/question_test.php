@@ -318,4 +318,33 @@ final class question_test extends \advanced_testcase {
         );
         $this->assertSame([true, true, false, false], array_column($grade['results'], 'passed'));
     }
+
+    /**
+     * Defences are read from the submitted topology.
+     *
+     * @covers \qtype_netlab\local\verifier::verify_and_grade
+     */
+    public function test_defences_are_checked_on_the_server(): void {
+        $devices = [
+            ['id' => 'SW', 'dhcpSnooping' => ['enabled' => true], 'ids' => ['enabled' => true],
+                'interfaces' => [['name' => 'FastEthernet0/3', 'dhcpTrust' => true, 'zone' => 'dmz']]],
+            ['id' => 'PROXY', 'forwardProxy' => ['enabled' => true, 'blocked' => ['igre.rs']]],
+            ['id' => 'AP', 'wireless' => ['security' => 'wep']],
+        ];
+        $tests = [
+            ['id' => 'T1', 'type' => 'dhcp_snooping', 'device' => 'SW', 'trustedPort' => 'fa0/3'],
+            ['id' => 'T2', 'type' => 'ids_enabled', 'device' => 'SW'],
+            ['id' => 'T3', 'type' => 'port_zone', 'device' => 'SW', 'iface' => 'fa0/3', 'zone' => 'dmz'],
+            ['id' => 'T4', 'type' => 'proxy_block', 'server' => 'PROXY', 'domain' => 'www.igre.rs'],
+            ['id' => 'T5', 'type' => 'proxy_block', 'server' => 'PROXY', 'domain' => 'nasigre.rs'],
+            ['id' => 'T6', 'type' => 'wifi_security', 'device' => 'AP', 'security' => 'wpa2'],
+            ['id' => 'T7', 'type' => 'arp_inspection', 'device' => 'SW'],
+        ];
+        $claimed = ['results' => [['id' => 'T6', 'passed' => true], ['id' => 'T7', 'passed' => true]]];
+        $grade = \qtype_netlab\local\verifier::verify_and_grade(
+            ['topology' => ['devices' => $devices, 'links' => []], 'grade' => $claimed],
+            $tests
+        );
+        $this->assertSame([true, true, true, true, false, false, false], array_column($grade['results'], 'passed'));
+    }
 }
