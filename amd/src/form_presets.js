@@ -244,6 +244,28 @@ const PRESET_TESTS = {
     email_imap: [
         {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.100', expectSuccess: true, weight: 1, label: 'PC1 reaches the mail server'},
     ],
+    vm_network_modes: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.30', expectSuccess: true, weight: 1, label: 'PC1 sees the bridged VM'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '10.0.2.15', expectSuccess: false, weight: 1, label: 'PC1 does not see the VM behind NAT'},
+        {id: 'T3', type: 'ping', src: 'VM-IN1', dst: '172.16.0.2', expectSuccess: true, weight: 1, label: 'The internal VMs see each other'},
+    ],
+    vm_bridged_service: [
+        {id: 'T1', type: 'vm_network', vm: 'WEB', mode: 'bridged', weight: 1, label: 'The VM WEB is bridged'},
+        {id: 'T2', type: 'http', src: 'PC1', host: '192.168.1.30', expectStatus: 200, weight: 2, label: 'PC1 opens the web server of the VM'},
+    ],
+    vm_nat_forward: [
+        {id: 'T1', type: 'vm_forward', vm: 'WEB', hostPort: 8080, port: 80, weight: 1, label: 'Port 8080 of the host leads to port 80 of WEB'},
+        {id: 'T2', type: 'http', src: 'PC1', host: '192.168.1.20:8080', expectStatus: 200, weight: 2, label: 'PC1 opens the web server through the host'},
+    ],
+    vm_internal_lab: [
+        {id: 'T1', type: 'vm_network', vm: 'KLIJENT', mode: 'internal', network: 'lab', weight: 1, label: 'The client VM is on the internal network lab'},
+        {id: 'T2', type: 'dhcp', client: 'KLIJENT', expectSubnet: '172.16.0.0/24', weight: 2, label: 'The client VM gets an address'},
+    ],
+    vm_vs_container: [
+        {id: 'T1', type: 'vm_forward', vm: 'WEB1', hostPort: 8081, port: 80, weight: 1, label: 'web1 is published on port 8081'},
+        {id: 'T2', type: 'vm_forward', vm: 'WEB2', hostPort: 8082, port: 80, weight: 1, label: 'web2 is published on port 8082'},
+        {id: 'T3', type: 'http', src: 'PC1', host: '192.168.1.20:8082', expectStatus: 200, weight: 1, label: 'PC1 opens web2 through the host'},
+    ],
 };
 
 /**

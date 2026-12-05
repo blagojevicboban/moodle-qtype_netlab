@@ -253,6 +253,9 @@ class verifier {
             case 'dhcp_reservation':
             case 'ftp_file':
                 return service_config::evaluate($test, $devices);
+            case 'vm_network':
+            case 'vm_forward':
+                return virtual_machine::evaluate($test, $devices);
             case 'vlsm_plan':
                 return address_plan::evaluate($test, $devices);
             case 'cable_wiring':
