@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.4.5 - 2026-12-05 (stable)
+- New question type icon (a network), different from LogicLab and ElectroLab.
+
 ## 0.4.4 - 2026-12-02 (stable)
 - Eight new starting labs with their tests filled in (EIGRP, standard ACL, static NAT, CDP and LLDP, OSPFv3, traditional inter-VLAN, VRRP, small school project). Needs filter_netlab 0.4.4.
 
