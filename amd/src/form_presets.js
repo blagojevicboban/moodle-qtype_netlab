@@ -205,6 +205,45 @@ const PRESET_TESTS = {
     topology_mesh: [
         {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
     ],
+    dns_hierarchy: [
+        {id: 'T1', type: 'dns', src: 'PC1', hostname: 'www.skola.rs', expectValue: '192.168.1.80', weight: 2, label: 'PC1 resolves www.skola.rs through the resolver'},
+        {id: 'T2', type: 'dns_record', server: 'NS-SKOLA', name: 'skola.rs', recordType: 'MX', value: 'mail.skola.rs', weight: 1, label: 'The name server of skola.rs keeps the MX record'},
+    ],
+    dns_mail_mx: [
+        {id: 'T1', type: 'dns_record', server: 'SRV', name: 'skola.rs', recordType: 'MX', value: 'mail.skola.rs', weight: 2, label: 'MX record of skola.rs points to mail.skola.rs'},
+        {id: 'T2', type: 'dns', src: 'PC1', hostname: 'mail.skola.rs', expectValue: '192.168.1.100', weight: 1, label: 'PC1 resolves mail.skola.rs'},
+    ],
+    troubleshooting_dns: [
+        {id: 'T1', type: 'dns_record', server: 'SRV', name: 'www.skola.rs', recordType: 'A', value: '192.168.1.100', weight: 2, label: 'The A record of www.skola.rs is corrected'},
+        {id: 'T2', type: 'http', src: 'PC1', host: 'www.skola.rs', expectStatus: 200, weight: 1, label: 'PC1 opens www.skola.rs'},
+    ],
+    dhcp_dora: [
+        {id: 'T1', type: 'dhcp_reservation', server: 'SRV', ip: '192.168.1.200', mac: '02:00:5e:aa:bb:02', weight: 2, label: '192.168.1.200 is reserved for PC2'},
+        {id: 'T2', type: 'dhcp', client: 'PC1', expectSubnet: '192.168.1.0/24', weight: 1, label: 'PC1 gets an address'},
+    ],
+    troubleshooting_dhcp: [
+        {id: 'T1', type: 'dhcp', client: 'PC1', expectSubnet: '192.168.1.0/24', weight: 1, label: 'PC1 gets an address'},
+        {id: 'T2', type: 'dhcp', client: 'PC2', expectSubnet: '192.168.1.0/24', weight: 1, label: 'PC2 gets an address'},
+        {id: 'T3', type: 'ping', src: 'PC1', dst: '10.0.0.2', expectSuccess: true, weight: 1, label: 'PC1 reaches the server behind the router'},
+    ],
+    http_vhosts: [
+        {id: 'T1', type: 'http_vhost', server: 'SRV', host: 'blog.skola.rs', documentRoot: '/var/www/blog', weight: 2, label: 'Virtual host blog.skola.rs with its DocumentRoot'},
+        {id: 'T2', type: 'http', src: 'PC1', host: 'blog.skola.rs', expectStatus: 200, weight: 1, label: 'PC1 opens blog.skola.rs'},
+    ],
+    reverse_proxy: [
+        {id: 'T1', type: 'proxy_pass', server: 'PROXY', upstream: '192.168.1.101,192.168.1.102', weight: 2, label: 'The proxy balances between APP1 and APP2'},
+        {id: 'T2', type: 'http', src: 'PC1', host: '192.168.1.100', expectStatus: 200, weight: 1, label: 'PC1 gets a page through the proxy'},
+    ],
+    http_load_test: [
+        {id: 'T1', type: 'load_test', src: 'PC1', url: 'http://192.168.1.100/', requests: 100, concurrency: 10, minRps: 30, weight: 1, label: 'The service answers 100 requests, 10 at a time'},
+    ],
+    file_service_ftp: [
+        {id: 'T1', type: 'ftp_file', server: 'SRV', filename: 'domaci.txt', weight: 2, label: 'domaci.txt is uploaded to the FTP server'},
+        {id: 'T2', type: 'ftp', src: 'PC1', dst: '192.168.1.100', command: 'ls', username: 'ana', password: 'tajna123', weight: 1, label: 'The user ana can list the files'},
+    ],
+    email_imap: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.100', expectSuccess: true, weight: 1, label: 'PC1 reaches the mail server'},
+    ],
 };
 
 /**
