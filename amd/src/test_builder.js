@@ -232,6 +232,46 @@ const TEST_SCHEMAS = {
         {key: 'hostPort', kind: 'number', defaultVal: 8080},
         {key: 'port', kind: 'number', defaultVal: 80},
     ],
+    'dhcp_snooping': [
+        {key: 'device', placeholder: 'SW1'},
+        {key: 'trustedPort', placeholder: 'FastEthernet0/3'},
+    ],
+    'arp_inspection': [
+        {key: 'device', placeholder: 'SW1'},
+    ],
+    'port_zone': [
+        {key: 'device', placeholder: 'FW'},
+        {key: 'iface', placeholder: 'g0/2'},
+        {key: 'zone', placeholder: 'dmz'},
+    ],
+    'proxy_block': [
+        {key: 'server', placeholder: 'PROXY'},
+        {key: 'domain', placeholder: 'www.igre.rs'},
+    ],
+    'wifi_security': [
+        {key: 'device', placeholder: 'AP'},
+        {key: 'security', placeholder: 'wpa2'},
+        {key: 'hidden', kind: 'bool', defaultVal: false},
+        {key: 'macFilter', kind: 'bool', defaultVal: false},
+    ],
+    'syn_cookies': [
+        {key: 'server', placeholder: 'SRV'},
+    ],
+    'ids_enabled': [
+        {key: 'device', placeholder: 'SW1'},
+    ],
+    'arp_attack': [
+        {key: 'attacker', placeholder: 'KALI'},
+        {key: 'victim', placeholder: '192.168.1.10'},
+        {key: 'gateway', placeholder: '192.168.1.1'},
+        {key: 'expectSuccess', kind: 'bool', defaultVal: false},
+    ],
+    'port_scan': [
+        {key: 'attacker', placeholder: 'KALI'},
+        {key: 'target', placeholder: '192.168.1.20'},
+        {key: 'ids', placeholder: 'SW1'},
+        {key: 'expectDetected', kind: 'bool', defaultVal: true},
+    ],
     'load_test': [
         {key: 'src', placeholder: 'PC1'},
         {key: 'url', placeholder: 'http://192.168.1.100/'},

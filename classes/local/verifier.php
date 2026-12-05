@@ -256,6 +256,14 @@ class verifier {
             case 'vm_network':
             case 'vm_forward':
                 return virtual_machine::evaluate($test, $devices);
+            case 'dhcp_snooping':
+            case 'arp_inspection':
+            case 'port_zone':
+            case 'proxy_block':
+            case 'wifi_security':
+            case 'syn_cookies':
+            case 'ids_enabled':
+                return defence::evaluate($test, $devices);
             case 'vlsm_plan':
                 return address_plan::evaluate($test, $devices);
             case 'cable_wiring':
@@ -646,7 +654,7 @@ class verifier {
      * @return array{passed: bool, detail: string}
      */
     private static function verify_dynamic_client_result(array $test, array $devices, ?array $clientres): array {
-        foreach (['device', 'src', 'client', 'server'] as $key) {
+        foreach (['device', 'src', 'client', 'server', 'attacker', 'ids'] as $key) {
             if (!empty($test[$key]) && !isset($devices[(string)$test[$key]])) {
                 return ['passed' => false, 'detail' => "Referenced device {$test[$key]} missing in submitted topology"];
             }
