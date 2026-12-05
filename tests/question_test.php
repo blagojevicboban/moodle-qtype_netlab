@@ -238,4 +238,28 @@ final class question_test extends \advanced_testcase {
         $this->assertEquals($first->questiontext, $second->questiontext);
         $this->assertEquals($first->gradingtests, $second->gradingtests);
     }
+
+    /**
+     * The cable tester on the server gives the same results as the browser.
+     */
+    public function test_cables(): void {
+        $a = ['wg', 'g', 'wo', 'b', 'wb', 'o', 'wbr', 'br'];
+        $b = ['wo', 'o', 'wg', 'b', 'wb', 'g', 'wbr', 'br'];
+        $type = fn($wiring) => \qtype_netlab\local\cabling::test_cable($wiring)[0];
+        $this->assertEquals('straight', $type(['a' => $b, 'b' => $b]));
+        $this->assertEquals('crossover', $type(['a' => $a, 'b' => $b]));
+        $this->assertEquals('faulty', $type(['a' => $b, 'b' => $b, 'shorts' => [[1, 2]]]));
+        $this->assertEquals('faulty', $type(['a' => $b, 'b' => array_replace($b, [0 => ''])]));
+        $split = ['wo', 'o', 'wg', 'g', 'wb', 'b', 'wbr', 'br'];
+        $this->assertEquals('faulty', $type(['a' => $split, 'b' => $split]));
+        $topology = ['links' => [[
+            'from' => 'PC1:FastEthernet0', 'to' => 'SW1:FastEthernet0/1',
+            'wiring' => ['a' => $b, 'b' => $b], 'media' => ['category' => 'cat5e', 'length' => 120],
+        ]]];
+        $result = \qtype_netlab\local\verifier::verify_and_grade(['topology' => $topology], [
+            ['type' => 'cable_wiring', 'from' => 'SW1', 'to' => 'PC1', 'standard' => 'T568B'],
+            ['type' => 'cable_media', 'from' => 'PC1', 'to' => 'SW1', 'category' => 'cat5e'],
+        ]);
+        $this->assertEquals([true, false], array_column($result['results'], 'passed'));
+    }
 }
