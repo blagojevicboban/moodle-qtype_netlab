@@ -15,10 +15,11 @@ Auto-graded Moodle Quiz question type for computer networking labs (CCNA 1/2). S
 
 | Feature | Description |
 |---|---|
-| 30 Built-in Lab Presets | One-click starter topologies and grading assertions (Troubleshooting, VLSM, VLAN/Trunk, RoaS, L3 SVI, STP, OSPF, NAT/PAT, ACL, DHCP/DNS/HTTP, IPv6, Wi-Fi, HSRP, EtherChannel, Port Security/SSH, RIPv2, eBGP, GRE, Sniffer/Ops, EIGRP, standard ACL, static NAT, CDP/LLDP, OSPFv3, VRRP, school project) |
-| 28 Grading Assertion Types | Ping, Ping6, Traceroute, HTTP, DNS, DHCP, Interface, VLAN, VLSM, OSPF, STP Root, NAT Active/Config, HSRP, Wi-Fi, SSH, BGP, TFTP, Sniffer, `config_line`, ACL, Static Route, EtherChannel, Port Security, RIP Config, GRE Tunnel, Device Count, Link Count |
+| 69 Built-in Lab Presets | One-click starter topologies and grading assertions (Troubleshooting, VLSM, VLAN/Trunk, RoaS, L3 SVI, STP, OSPF, NAT/PAT, ACL, DHCP/DNS/HTTP, IPv6, Wi-Fi, HSRP, EtherChannel, Port Security/SSH, RIPv2, eBGP, GRE, Sniffer/Ops, EIGRP, standard ACL, static NAT, CDP/LLDP, OSPFv3, VRRP, school project, subnetting, cabling, services, virtualization, security) |
+| 50 Grading Assertion Types | Ping, Ping6, Traceroute, HTTP, DNS, DHCP, Interface, VLAN, VLSM, OSPF, STP Root, NAT Active/Config, HSRP, Wi-Fi, SSH, BGP, TFTP, Sniffer, `config_line`, ACL, Static Route, EtherChannel, Port Security, RIP Config, GRE Tunnel, Device Count, Link Count, Cabling, VLSM Plan, Services, Virtual Machines, Security |
 | Server-side Verification | PHP verifier (`qtype_netlab\local\verifier`) re-evaluates static topology/config assertions on the server and recomputes weighted fractions to block forged client grades |
 | Visual Test Builder | Interactive row-based assertion editor above the JSON field with two-way sync and toggleable raw JSON view |
+| Question Bank | 34 questions in Serbian for Computer networks III in `examples/rm-3/` (Moodle XML) |
 | Backup & Restore | Full Moodle quiz/course backup and restore support |
 
 ## Screenshots

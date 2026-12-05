@@ -1,5 +1,11 @@
 # Changelog — qtype_netlab
 
+## 0.5.0 - 2026-12-05 (stable)
+- 39 new starting labs with their tests filled in, 69 in all, and 22 new check types, 50 in all (subnet plan, cabling, services, virtualization and security). Needs filter_netlab 0.5.0.
+- A bank of 34 questions in Serbian for the third year curriculum of computer networks in examples/rm-3 (Moodle XML).
+- Fixed: Moodle XML export and import of NetLab questions, loading of the combined feedback, the has link check, and the DHCP check over Wi-Fi.
+- Fixed: technical words that were written in Cyrillic letters in the Serbian Cyrillic texts.
+
 ## 0.4.5 - 2026-12-05 (stable)
 - New question type icon (a network), different from LogicLab and ElectroLab.
 
