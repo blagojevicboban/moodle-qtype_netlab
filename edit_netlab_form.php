@@ -106,6 +106,9 @@ class qtype_netlab_edit_form extends question_edit_form {
             'dhcp_snooping' => get_string('preset_dhcp_snooping', 'qtype_netlab'),
             'proxy_filter' => get_string('preset_proxy_filter', 'qtype_netlab'),
             'wifi_hardening' => get_string('preset_wifi_hardening', 'qtype_netlab'),
+            'connect_two_lans' => get_string('preset_connect_two_lans', 'qtype_netlab'),
+            'ap_modes' => get_string('preset_ap_modes', 'qtype_netlab'),
+            'capstone_cafe' => get_string('preset_capstone_cafe', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');

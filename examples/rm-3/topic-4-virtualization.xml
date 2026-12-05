@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/NetLab: Računarske mreže III/Tema 4: Računarstvo u oblaku i virtuelizacija</text></category>
+  </question>
+  <question type="netlab">
+    <name><text>Virtuelne mašine: režimi mreže</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Na računaru HV rade VM-ovi u režimima bridged, NAT, host-only i internal. Sa PC1, sa svake VM i sa HV pinguj ostale: koga vidi LAN, a ko vidi LAN? Komanda vms na HV.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>vm_network_modes</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.30","expectSuccess":true,"weight":1,"label":"PC1 sees the bridged VM"},{"id":"T2","type":"ping","src":"PC1","dst":"10.0.2.15","expectSuccess":false,"weight":1,"label":"PC1 does not see the VM behind NAT"},{"id":"T3","type":"ping","src":"VM-IN1","dst":"172.16.0.2","expectSuccess":true,"weight":1,"label":"The internal VMs see each other"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Dijagnostika VM: veb server koji LAN ne vidi</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Veb server na VM WEB treba da otvori PC1 na http://192.168.1.30/. Pronađi zašto ne radi i ispravi režim mreže virtuelne mašine.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>vm_bridged_service</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"vm_network","vm":"WEB","mode":"bridged","weight":1,"label":"The VM WEB is bridged"},{"id":"T2","type":"http","src":"PC1","host":"192.168.1.30","expectStatus":200,"weight":2,"label":"PC1 opens the web server of the VM"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>VM iza NAT-a: prosleđivanje porta</text></name>
+    <questiontext format="html"><text>&lt;p&gt;VM WEB je u NAT režimu. Objavi njen veb server na portu 8080 računara HV (podešavanje VM: Prosleđeni portovi 8080:80), pa na PC1: curl -i http://192.168.1.20:8080/.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>vm_nat_forward</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"vm_forward","vm":"WEB","hostPort":8080,"port":80,"weight":1,"label":"Port 8080 of the host leads to port 80 of WEB"},{"id":"T2","type":"http","src":"PC1","host":"192.168.1.20:8080","expectStatus":200,"weight":2,"label":"PC1 opens the web server through the host"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Umrežavanje VM-ova: internal mreža sa DHCP-om</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Serverska VM SRV-VM deli adrese, a klijentska VM KLIJENT ih ne dobija. Stavi obe u internal mrežu lab, pa na KLIJENT: ipconfig /renew i ping 172.16.0.1.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>vm_internal_lab</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"vm_network","vm":"KLIJENT","mode":"internal","network":"lab","weight":1,"label":"The client VM is on the internal network lab"},{"id":"T2","type":"dhcp","client":"KLIJENT","expectSubnet":"172.16.0.0/24","weight":2,"label":"The client VM gets an address"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>VM i kontejneri: deljeno jezgro i mapiranje portova</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Na HV rade jedna VM i dva kontejnera (docker ps, vms). Kontejneri slušaju na portu 80 iza NAT-a: objavi web1 na portu 8081 i web2 na portu 8082 računara HV i proveri sa PC1.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>vm_vs_container</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"vm_forward","vm":"WEB1","hostPort":8081,"port":80,"weight":1,"label":"web1 is published on port 8081"},{"id":"T2","type":"vm_forward","vm":"WEB2","hostPort":8082,"port":80,"weight":1,"label":"web2 is published on port 8082"},{"id":"T3","type":"http","src":"PC1","host":"192.168.1.20:8082","expectStatus":200,"weight":1,"label":"PC1 opens web2 through the host"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+</quiz>

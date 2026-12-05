@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/NetLab: Računarske mreže III/Tema 1: Osnove računarskih mreža</text></category>
+  </question>
+  <question type="netlab">
+    <name><text>Topologija: magistrala</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Zajednički medijum predstavljen hub-ovima u nizu: svaki okvir stiže do svih. Obriši vezu između dva hub-a i proveri ko još koga vidi.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>topology_bus</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.12","expectSuccess":true,"weight":1,"label":"PC1 pings PC3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Topologija: prsten</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Četiri sviča u prstenu; STP blokira jednu vezu. Obriši bilo koju vezu u prstenu, klikni Konvergencija i proveri ping.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>topology_ring</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.12","expectSuccess":true,"weight":1,"label":"PC1 pings PC3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Topologija: zvezda</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Svi računari na jednom sviču. Šta se dešava kad otkaže jedan kabl, a šta kad se svič ugasi?&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>topology_star</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.12","expectSuccess":true,"weight":1,"label":"PC1 pings PC3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Topologija: proširena zvezda</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Centralni svič povezuje svičeve po učionicama. Fizička topologija je proširena zvezda; logička je jedna mreža (jedan broadcast domen).&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>topology_extended_star</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.12","expectSuccess":true,"weight":1,"label":"PC1 pings PC3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Topologija: potpuna mreža (mesh)</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Svaki svič je povezan sa svakim. Obriši dve veze, klikni Konvergencija i proveri da li komunikacija i dalje radi.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>topology_mesh</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.12","expectSuccess":true,"weight":1,"label":"PC1 pings PC3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+</quiz>

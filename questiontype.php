@@ -76,6 +76,65 @@ class qtype_netlab extends question_type {
     }
 
     /**
+     * Load the options of a question, the combined feedback included.
+     *
+     * @param object $question
+     * @return bool
+     */
+    public function get_question_options($question) {
+        global $DB;
+        if (!parent::get_question_options($question)) {
+            return false;
+        }
+        $options = $DB->get_record('qtype_netlab_options', ['questionid' => $question->id], '*', MUST_EXIST);
+        foreach (['correct', 'partiallycorrect', 'incorrect'] as $kind) {
+            $question->options->{$kind . 'feedback'} = $options->{$kind . 'feedback'};
+            $question->options->{$kind . 'feedbackformat'} = $options->{$kind . 'feedbackformat'};
+        }
+        $question->options->shownumcorrect = $options->shownumcorrect;
+        return true;
+    }
+
+    /**
+     * Write the combined feedback and the options of a question to Moodle XML.
+     *
+     * @param object $question
+     * @param qformat_xml $format
+     * @param mixed $extra
+     * @return string
+     */
+    public function export_to_xml($question, qformat_xml $format, $extra = null) {
+        return parent::export_to_xml($question, $format, $extra)
+            . $format->write_combined_feedback($question->options, $question->id, $question->contextid);
+    }
+
+    /**
+     * Read a question from Moodle XML.
+     *
+     * @param array $data
+     * @param object $question
+     * @param qformat_xml $format
+     * @param mixed $extra
+     * @return object|false
+     */
+    public function import_from_xml($data, $question, qformat_xml $format, $extra = null) {
+        // The method of the base class expects answers, which this type does not have.
+        if (($data['@']['type'] ?? '') !== $this->name()) {
+            return false;
+        }
+        $imported = $format->import_headers($data);
+        $imported->qtype = $this->name();
+        $fields = $this->extra_question_fields();
+        array_shift($fields);
+        foreach ($fields as $field) {
+            $imported->$field = $format->getpath($data, ['#', $field, 0, '#'], '');
+        }
+        $format->import_combined_feedback($imported, $data, false);
+        $format->import_hints($imported, $data, false, false, $format->get_format($imported->questiontextformat));
+        return $imported;
+    }
+
+    /**
      * Populate question instance fields from question data.
      *
      * @param question_definition $question
