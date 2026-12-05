@@ -173,6 +173,38 @@ const PRESET_TESTS = {
         {id: 'T1', type: 'ping', src: 'PC1', dst: '203.0.113.2', expectSuccess: true, weight: 2, label: 'PC1 reaches the ISP through PAT'},
         {id: 'T2', type: 'nat_config', device: 'R1', expectOverload: true, weight: 1, label: 'PAT is configured on R1'},
     ],
+    cable_straight: [
+        {id: 'T1', type: 'cable_wiring', from: 'PC1', to: 'SW1', expect: 'straight', standard: 'T568B', weight: 2, label: 'PC1 cable is straight-through T568B'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '192.168.1.11', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+    ],
+    cable_crossover: [
+        {id: 'T1', type: 'cable_wiring', from: 'PC1', to: 'PC2', expect: 'crossover', weight: 2, label: 'The cable is a crossover cable'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '192.168.1.11', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+    ],
+    cable_troubleshoot: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.11', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+        {id: 'T2', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    cable_choice: [
+        {id: 'T1', type: 'cable_media', from: 'SW1', to: 'SW2', category: 'fiber_mm,fiber_sm', weight: 2, label: 'Optical fiber between the buildings'},
+        {id: 'T2', type: 'cable_media', from: 'PC2', to: 'SW2', category: 'stp,fiber_mm,fiber_sm', weight: 1, label: 'A shielded or optical cable next to the motors'},
+        {id: 'T3', type: 'ping', src: 'PC1', dst: '192.168.1.11', expectSuccess: true, weight: 1, label: 'PC1 pings PC2'},
+    ],
+    topology_bus: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    topology_ring: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    topology_star: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    topology_extended_star: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
+    topology_mesh: [
+        {id: 'T1', type: 'ping', src: 'PC1', dst: '192.168.1.12', expectSuccess: true, weight: 1, label: 'PC1 pings PC3'},
+    ],
 };
 
 /**

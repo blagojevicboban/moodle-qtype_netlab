@@ -76,6 +76,15 @@ class qtype_netlab_edit_form extends question_edit_form {
             'subnet_vlsm_personal' => get_string('preset_subnet_vlsm_personal', 'qtype_netlab'),
             'ipv4_classes' => get_string('preset_ipv4_classes', 'qtype_netlab'),
             'public_private_nat' => get_string('preset_public_private_nat', 'qtype_netlab'),
+            'cable_straight' => get_string('preset_cable_straight', 'qtype_netlab'),
+            'cable_crossover' => get_string('preset_cable_crossover', 'qtype_netlab'),
+            'cable_troubleshoot' => get_string('preset_cable_troubleshoot', 'qtype_netlab'),
+            'cable_choice' => get_string('preset_cable_choice', 'qtype_netlab'),
+            'topology_bus' => get_string('preset_topology_bus', 'qtype_netlab'),
+            'topology_ring' => get_string('preset_topology_ring', 'qtype_netlab'),
+            'topology_star' => get_string('preset_topology_star', 'qtype_netlab'),
+            'topology_extended_star' => get_string('preset_topology_extended_star', 'qtype_netlab'),
+            'topology_mesh' => get_string('preset_topology_mesh', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');

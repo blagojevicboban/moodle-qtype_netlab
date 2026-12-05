@@ -249,6 +249,10 @@ class verifier {
                 return self::eval_tftp_file($test, $devices);
             case 'vlsm_plan':
                 return address_plan::evaluate($test, $devices);
+            case 'cable_wiring':
+                return cabling::evaluate_wiring($test, $links);
+            case 'cable_media':
+                return cabling::evaluate_media($test, $links);
             case 'ip_class':
                 return address_plan::evaluate_class($test, $devices);
             default:

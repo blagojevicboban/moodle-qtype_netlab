@@ -172,6 +172,17 @@ const TEST_SCHEMAS = {
         {key: 'subnets', kind: 'json', placeholder: '[{"hosts":50,"devices":["R1:g0/0","PC1"]}]'},
         {key: 'fixedPrefix', kind: 'number'},
     ],
+    'cable_wiring': [
+        {key: 'from', placeholder: 'PC1'},
+        {key: 'to', placeholder: 'SW1'},
+        {key: 'expect', placeholder: 'straight'},
+        {key: 'standard', placeholder: 'T568B'},
+    ],
+    'cable_media': [
+        {key: 'from', placeholder: 'SW1'},
+        {key: 'to', placeholder: 'SW2'},
+        {key: 'category', placeholder: 'fiber_mm,fiber_sm'},
+    ],
     'ip_class': [
         {key: 'device', placeholder: 'PC1'},
         {key: 'ipClass', placeholder: 'B'},
