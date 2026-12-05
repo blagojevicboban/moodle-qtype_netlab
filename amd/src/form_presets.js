@@ -292,6 +292,22 @@ const PRESET_TESTS = {
         {id: 'T1', type: 'wifi_security', device: 'AP', security: 'wpa2', weight: 2, label: 'The access point uses WPA2'},
         {id: 'T2', type: 'ping', src: 'LAP', dst: '192.168.1.20', expectSuccess: true, weight: 1, label: 'The laptop still reaches the server'},
     ],
+    connect_two_lans: [
+        {id: 'T1', type: 'interface', device: 'R1', iface: 'g0/0', expectUp: true, expectIp: '192.168.10.1', weight: 1, label: 'R1 g0/0 is up with 192.168.10.1'},
+        {id: 'T2', type: 'interface', device: 'R1', iface: 'g0/1', expectUp: true, expectIp: '192.168.20.1', weight: 1, label: 'R1 g0/1 is up with 192.168.20.1'},
+        {id: 'T3', type: 'ping', src: 'PC-A', dst: '192.168.20.10', expectSuccess: true, weight: 2, label: 'PC-A pings PC-B'},
+    ],
+    ap_modes: [
+        {id: 'T1', type: 'wifi_associated', device: 'LAP', expectAp: 'AP2', weight: 1, label: 'LAP uses the repeater AP2'},
+        {id: 'T2', type: 'ping', src: 'PC2', dst: '192.168.1.20', expectSuccess: true, weight: 2, label: 'The wired PC2 reaches the server through AP3'},
+    ],
+    capstone_cafe: [
+        {id: 'T1', type: 'dhcp', client: 'PC1', expectSubnet: '192.168.50.0/24', weight: 1, label: 'PC1 gets an address'},
+        {id: 'T2', type: 'nat_config', device: 'R1', expectOverload: true, expectInside: 'g0/0', expectOutside: 'g0/1', weight: 1, label: 'R1 translates the addresses of the cafe'},
+        {id: 'T3', type: 'wifi_security', device: 'AP', security: 'wpa2', weight: 1, label: 'The Wi-Fi network is protected with WPA2'},
+        {id: 'T4', type: 'dhcp', client: 'LAP', expectSubnet: '192.168.50.0/24', weight: 1, label: 'LAP gets an address over Wi-Fi'},
+        {id: 'T5', type: 'ping', src: 'PC1', dst: '203.0.113.2', expectSuccess: true, weight: 2, label: 'PC1 reaches the provider'},
+    ],
 };
 
 /**

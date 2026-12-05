@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/NetLab: Računarske mreže III/Tema 5: Internet tehnologije i servisi</text></category>
+  </question>
+  <question type="netlab">
+    <name><text>DNS MX zapis i pošta</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Dodaj na SRV (Servisi, DNS) zapis: skola.rs MX 10 mail.skola.rs. Zatim na PC1: mail send mx ana@skola.rs Zdravo i mail imap 192.168.1.100 ana@skola.rs.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>dns_mail_mx</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"dns_record","server":"SRV","name":"skola.rs","recordType":"MX","value":"mail.skola.rs","weight":2,"label":"MX record of skola.rs points to mail.skola.rs"},{"id":"T2","type":"dns","src":"PC1","hostname":"mail.skola.rs","expectValue":"192.168.1.100","weight":1,"label":"PC1 resolves mail.skola.rs"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Dijagnostika DNS-a: pogrešan zapis</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Sajt www.skola.rs se ne otvara, a http://192.168.1.100 radi. Pronađi grešku (nslookup, dnslog) i ispravi zapis.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>troubleshooting_dns</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"dns_record","server":"SRV","name":"www.skola.rs","recordType":"A","value":"192.168.1.100","weight":2,"label":"The A record of www.skola.rs is corrected"},{"id":"T2","type":"http","src":"PC1","host":"www.skola.rs","expectStatus":200,"weight":1,"label":"PC1 opens www.skola.rs"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>DHCP: DORA poruke i rezervacija</text></name>
+    <questiontext format="html"><text>&lt;p&gt;U Simulation mode-u pošalji DHCP PDU sa PC1 i pogledaj Discover, Offer, Request, Ack. Zatim na SRV rezerviši 192.168.1.200 za MAC 02:00:5e:aa:bb:02 (PC2).&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>dhcp_dora</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"dhcp_reservation","server":"SRV","ip":"192.168.1.200","mac":"02:00:5e:aa:bb:02","weight":2,"label":"192.168.1.200 is reserved for PC2"},{"id":"T2","type":"dhcp","client":"PC1","expectSubnet":"192.168.1.0/24","weight":1,"label":"PC1 gets an address"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Dijagnostika DHCP-a: relay, opseg i gateway</text></name>
+    <questiontext format="html"><text>&lt;p&gt;PC1 i PC2 ne dobijaju ispravne adrese. Na ruteru fali ip helper-address, a opseg ima pogrešan gateway i premalo adresa.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>troubleshooting_dhcp</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"dhcp","client":"PC1","expectSubnet":"192.168.1.0/24","weight":1,"label":"PC1 gets an address"},{"id":"T2","type":"dhcp","client":"PC2","expectSubnet":"192.168.1.0/24","weight":1,"label":"PC2 gets an address"},{"id":"T3","type":"ping","src":"PC1","dst":"10.0.0.2","expectSuccess":true,"weight":1,"label":"PC1 reaches the server behind the router"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Veb server: virtuelni hostovi i dnevnik pristupa</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Dodaj virtuelni host blog.skola.rs sa DocumentRoot /var/www/blog. Probaj curl -i http://www.skola.rs/staro i curl -i http://www.skola.rs/admin, pa pročitaj accesslog na SRV.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>http_vhosts</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"http_vhost","server":"SRV","host":"blog.skola.rs","documentRoot":"/var/www/blog","weight":2,"label":"Virtual host blog.skola.rs with its DocumentRoot"},{"id":"T2","type":"http","src":"PC1","host":"blog.skola.rs","expectStatus":200,"weight":1,"label":"PC1 opens blog.skola.rs"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Reverzni proksi i balansiranje</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Na PROXY (Servisi) dodaj pravilo proksija: / 192.168.1.101 192.168.1.102. Pozovi curl -i http://192.168.1.100/ više puta i uporedi X-Upstream.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>reverse_proxy</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"proxy_pass","server":"PROXY","upstream":"192.168.1.101,192.168.1.102","weight":2,"label":"The proxy balances between APP1 and APP2"},{"id":"T2","type":"http","src":"PC1","host":"192.168.1.100","expectStatus":200,"weight":1,"label":"PC1 gets a page through the proxy"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Fajl servis: FTP (aktivni i pasivni)</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Na PC1: ftp 192.168.1.100 ana tajna123 ls, zatim put domaci.txt Gotovo. Uporedi pasivni i aktivni režim u Simulation mode-u (portovi 21 i 20).&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>file_service_ftp</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ftp_file","server":"SRV","filename":"domaci.txt","weight":2,"label":"domaci.txt is uploaded to the FTP server"},{"id":"T2","type":"ftp","src":"PC1","dst":"192.168.1.100","command":"ls","username":"ana","password":"tajna123","weight":1,"label":"The user ana can list the files"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Projekat: internet kafe</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Opremi internet kafe: na R1 napravi DHCP pool za 192.168.50.0/24 (gateway .1) i PAT ka provajderu, računari neka uzmu adrese, a Wi-Fi mrežu Kafe zaštiti WPA2 lozinkom (i na AP i na LAP).&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>capstone_cafe</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"dhcp","client":"PC1","expectSubnet":"192.168.50.0/24","weight":1,"label":"PC1 gets an address"},{"id":"T2","type":"nat_config","device":"R1","expectOverload":true,"expectInside":"g0/0","expectOutside":"g0/1","weight":1,"label":"R1 translates the addresses of the cafe"},{"id":"T3","type":"wifi_security","device":"AP","security":"wpa2","weight":1,"label":"The Wi-Fi network is protected with WPA2"},{"id":"T4","type":"dhcp","client":"LAP","expectSubnet":"192.168.50.0/24","weight":1,"label":"LAP gets an address over Wi-Fi"},{"id":"T5","type":"ping","src":"PC1","dst":"203.0.113.2","expectSuccess":true,"weight":2,"label":"PC1 reaches the provider"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+</quiz>

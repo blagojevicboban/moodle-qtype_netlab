@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/NetLab: Računarske mreže III/Tema 3: Mrežni uređaji i umrežavanje</text></category>
+  </question>
+  <question type="netlab">
+    <name><text>Izbor kabla: dužina i smetnje</text></name>
+    <questiontext format="html"><text>&lt;p&gt;SW1-SW2 je 400 m između zgrada, a PC2 je 60 m od sviča pored elektromotora. Izaberi kategoriju kablova (Kablovi) tako da veze rade i budu otporne na smetnje.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>cable_choice</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"cable_media","from":"SW1","to":"SW2","category":"fiber_mm,fiber_sm","weight":2,"label":"Optical fiber between the buildings"},{"id":"T2","type":"cable_media","from":"PC2","to":"SW2","category":"stp,fiber_mm,fiber_sm","weight":1,"label":"A shielded or optical cable next to the motors"},{"id":"T3","type":"ping","src":"PC1","dst":"192.168.1.11","expectSuccess":true,"weight":1,"label":"PC1 pings PC2"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Izrada kabla: pravi (T568B)</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Otvori Kablovi, rasporedi žice na oba kraja po T568B i proveri kabl testerom. PC1 mora da pinguje PC2.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>cable_straight</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"cable_wiring","from":"PC1","to":"SW1","expect":"straight","standard":"T568B","weight":2,"label":"PC1 cable is straight-through T568B"},{"id":"T2","type":"ping","src":"PC1","dst":"192.168.1.11","expectSuccess":true,"weight":1,"label":"PC1 pings PC2"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Izrada kabla: ukršteni (T568A / T568B)</text></name>
+    <questiontext format="html"><text>&lt;p&gt;Dva računara su spojena direktno: napravi ukršteni kabl (jedan kraj T568A, drugi T568B).&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>cable_crossover</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"cable_wiring","from":"PC1","to":"PC2","expect":"crossover","weight":2,"label":"The cable is a crossover cable"},{"id":"T2","type":"ping","src":"PC1","dst":"192.168.1.11","expectSuccess":true,"weight":1,"label":"PC1 pings PC2"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Tester kabla: pronađi neispravan kabl</text></name>
+    <questiontext format="html"><text>&lt;p&gt;PC1 ne vidi PC2 i PC3. Testerom ispitaj oba kabla (otvoren, kratak spoj, zamenjen par) i ispravi ih.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>cable_troubleshoot</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"ping","src":"PC1","dst":"192.168.1.11","expectSuccess":true,"weight":1,"label":"PC1 pings PC2"},{"id":"T2","type":"ping","src":"PC1","dst":"192.168.1.12","expectSuccess":true,"weight":1,"label":"PC1 pings PC3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Poveži dve LAN mreže ruterom</text></name>
+    <questiontext format="html"><text>&lt;p&gt;LAN A je 192.168.10.0/24, LAN B 192.168.20.0/24. Na R1 podesi interfejse (adrese .1, no shutdown) i na računarima podrazumevani gateway, pa PC-A neka pinguje PC-B.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>connect_two_lans</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"interface","device":"R1","iface":"g0/0","expectUp":true,"expectIp":"192.168.10.1","weight":1,"label":"R1 g0/0 is up with 192.168.10.1"},{"id":"T2","type":"interface","device":"R1","iface":"g0/1","expectUp":true,"expectIp":"192.168.20.1","weight":1,"label":"R1 g0/1 is up with 192.168.20.1"},{"id":"T3","type":"ping","src":"PC-A","dst":"192.168.20.10","expectSuccess":true,"weight":2,"label":"PC-A pings PC-B"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Režimi pristupne tačke: AP, repetitor, klijent</text></name>
+    <questiontext format="html"><text>&lt;p&gt;AP1 je osnovna pristupna tačka. AP2 treba da bude repetitor (da LAP dobije bliži signal), a AP3 klijent koji povezuje žični PC2. Promeni režim u Config i proveri ping ka SRV.&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>ap_modes</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"wifi_associated","device":"LAP","expectAp":"AP2","weight":1,"label":"LAP uses the repeater AP2"},{"id":"T2","type":"ping","src":"PC2","dst":"192.168.1.20","expectSuccess":true,"weight":2,"label":"The wired PC2 reaches the server through AP3"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Troubleshooting: Popravi pokvarenu mrežu!</text></name>
+    <questiontext format="html"><text>&lt;p&gt;PC1 ne može da pinguje PC2. Pronađi dva kvara (ugašen interfejs na R1 i pogrešan gateway na PC2).&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>troubleshooting_lab</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"interface","device":"R1","iface":"g0/1","expectUp":true,"weight":1,"label":"Enable R1 g0/1"},{"id":"T2","type":"ping","src":"PC1","dst":"192.168.20.10","expectSuccess":true,"weight":2,"label":"PC1 pings PC2"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+  <question type="netlab">
+    <name><text>Troubleshooting 2: Pogrešan VLAN i ugašen trunk</text></name>
+    <questiontext format="html"><text>&lt;p&gt;PC1 i PC2 treba da budu u VLAN 10, ali ping ne prolazi. Proveri VLAN na SW2 Fa0/1 i status trunka SW2 Gi0/1!&lt;/p&gt;</text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <preset>troubleshooting_vlan</preset>
+    <initialtopology></initialtopology>
+    <gradingtests>[{"id":"T1","type":"interface","device":"SW2","iface":"g0/1","expectUp":true,"weight":1,"label":"Enable trunk SW2 g0/1"},{"id":"T2","type":"vlan","device":"SW2","vlanId":10,"expectPort":"fa0/1","expectMode":"access","weight":1,"label":"Assign SW2 fa0/1 to VLAN 10"},{"id":"T3","type":"ping","src":"PC1","dst":"10.10.0.2","expectSuccess":true,"weight":2,"label":"PC1 pings PC2 in VLAN 10"}]</gradingtests>
+    <allowtopologyedit>1</allowtopologyedit>
+    <correctfeedback format="html"><text>Tačno.</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Delimično tačno.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Netačno.</text></incorrectfeedback>
+  </question>
+</quiz>
