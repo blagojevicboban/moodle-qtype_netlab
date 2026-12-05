@@ -262,4 +262,39 @@ final class question_test extends \advanced_testcase {
         ]);
         $this->assertEquals([true, false], array_column($result['results'], 'passed'));
     }
+
+    /**
+     * Service settings are read from the submitted topology, whatever the client claims.
+     *
+     * @covers \qtype_netlab\local\verifier::verify_and_grade
+     */
+    public function test_service_settings_are_checked_on_the_server(): void {
+        $devices = [[
+            'id' => 'SRV',
+            'dns' => ['enabled' => true, 'records' => [['name' => 'skola.rs', 'type' => 'MX', 'value' => 'mail.skola.rs.']]],
+            'http' => [
+                'enabled' => true,
+                'vhosts' => [['host' => 'blog.skola.rs', 'documentRoot' => '/var/www/blog']],
+                'proxy' => [['path' => '/', 'upstreams' => ['10.0.0.2', '10.0.0.3']]],
+            ],
+            'dhcp' => ['reservations' => [['mac' => '02:00:5e:aa:bb:02', 'ip' => '192.168.1.200']]],
+            'ftp' => ['enabled' => true, 'files' => ['domaci.txt' => 'Gotovo']],
+        ]];
+        $tests = [
+            ['id' => 'T1', 'type' => 'dns_record', 'server' => 'SRV', 'name' => 'SKOLA.RS', 'recordType' => 'MX',
+                'value' => 'mail.skola.rs'],
+            ['id' => 'T2', 'type' => 'http_vhost', 'server' => 'SRV', 'host' => 'blog.skola.rs'],
+            ['id' => 'T3', 'type' => 'proxy_pass', 'server' => 'SRV', 'upstream' => '10.0.0.3, 10.0.0.2'],
+            ['id' => 'T4', 'type' => 'dhcp_reservation', 'server' => 'SRV', 'ip' => '192.168.1.200', 'mac' => '0200.5EAA.BB02'],
+            ['id' => 'T5', 'type' => 'ftp_file', 'server' => 'SRV', 'filename' => 'domaci.txt'],
+            ['id' => 'T6', 'type' => 'proxy_pass', 'server' => 'SRV', 'upstream' => '10.0.0.4'],
+            ['id' => 'T7', 'type' => 'ftp_file', 'server' => 'SRV', 'filename' => 'drugi.txt'],
+        ];
+        $claimed = ['results' => [['id' => 'T6', 'passed' => true], ['id' => 'T7', 'passed' => true]]];
+        $grade = \qtype_netlab\local\verifier::verify_and_grade(
+            ['topology' => ['devices' => $devices, 'links' => []], 'grade' => $claimed],
+            $tests
+        );
+        $this->assertSame([true, true, true, true, true, false, false], array_column($grade['results'], 'passed'));
+    }
 }

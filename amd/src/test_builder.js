@@ -188,6 +188,46 @@ const TEST_SCHEMAS = {
         {key: 'ipClass', placeholder: 'B'},
         {key: 'scope', placeholder: 'private'},
     ],
+    'dns_record': [
+        {key: 'server', placeholder: 'SRV'},
+        {key: 'name', placeholder: 'www.skola.rs'},
+        {key: 'recordType', placeholder: 'A'},
+        {key: 'value', placeholder: '192.168.1.100'},
+    ],
+    'http_vhost': [
+        {key: 'server', placeholder: 'SRV'},
+        {key: 'host', placeholder: 'blog.skola.rs'},
+        {key: 'documentRoot', placeholder: '/var/www/blog'},
+    ],
+    'proxy_pass': [
+        {key: 'server', placeholder: 'PROXY'},
+        {key: 'upstream', placeholder: '192.168.1.101,192.168.1.102'},
+    ],
+    'dhcp_reservation': [
+        {key: 'server', placeholder: 'SRV'},
+        {key: 'ip', placeholder: '192.168.1.200'},
+        {key: 'mac', placeholder: '02:00:5e:aa:bb:02'},
+    ],
+    'ftp_file': [
+        {key: 'server', placeholder: 'SRV'},
+        {key: 'filename', placeholder: 'domaci.txt'},
+    ],
+    ftp: [
+        {key: 'src', placeholder: 'PC1'},
+        {key: 'dst', placeholder: '192.168.1.100'},
+        {key: 'command', placeholder: 'ls'},
+        {key: 'username', placeholder: 'ana'},
+        {key: 'password', placeholder: 'tajna123'},
+        {key: 'mode', placeholder: 'passive'},
+        {key: 'expectSuccess', kind: 'bool', defaultVal: true},
+    ],
+    'load_test': [
+        {key: 'src', placeholder: 'PC1'},
+        {key: 'url', placeholder: 'http://192.168.1.100/'},
+        {key: 'requests', kind: 'number', defaultVal: 100},
+        {key: 'concurrency', kind: 'number', defaultVal: 10},
+        {key: 'minRps', kind: 'number'},
+    ],
 };
 
 /**

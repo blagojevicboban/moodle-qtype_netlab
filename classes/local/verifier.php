@@ -247,6 +247,12 @@ class verifier {
                 return self::eval_link_count($test, $links);
             case 'tftp_file':
                 return self::eval_tftp_file($test, $devices);
+            case 'dns_record':
+            case 'http_vhost':
+            case 'proxy_pass':
+            case 'dhcp_reservation':
+            case 'ftp_file':
+                return service_config::evaluate($test, $devices);
             case 'vlsm_plan':
                 return address_plan::evaluate($test, $devices);
             case 'cable_wiring':

@@ -85,6 +85,16 @@ class qtype_netlab_edit_form extends question_edit_form {
             'topology_star' => get_string('preset_topology_star', 'qtype_netlab'),
             'topology_extended_star' => get_string('preset_topology_extended_star', 'qtype_netlab'),
             'topology_mesh' => get_string('preset_topology_mesh', 'qtype_netlab'),
+            'dns_hierarchy' => get_string('preset_dns_hierarchy', 'qtype_netlab'),
+            'dns_mail_mx' => get_string('preset_dns_mail_mx', 'qtype_netlab'),
+            'troubleshooting_dns' => get_string('preset_troubleshooting_dns', 'qtype_netlab'),
+            'dhcp_dora' => get_string('preset_dhcp_dora', 'qtype_netlab'),
+            'troubleshooting_dhcp' => get_string('preset_troubleshooting_dhcp', 'qtype_netlab'),
+            'http_vhosts' => get_string('preset_http_vhosts', 'qtype_netlab'),
+            'reverse_proxy' => get_string('preset_reverse_proxy', 'qtype_netlab'),
+            'http_load_test' => get_string('preset_http_load_test', 'qtype_netlab'),
+            'file_service_ftp' => get_string('preset_file_service_ftp', 'qtype_netlab'),
+            'email_imap' => get_string('preset_email_imap', 'qtype_netlab'),
         ];
         $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
         $mform->setDefault('preset', 'troubleshooting_lab');
