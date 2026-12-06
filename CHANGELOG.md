@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.5.1 - 2026-12-06 (stable)
+- Fixed the `examples/rm-3` question bank so no question awards marks before the student has done something.
+
 ## 0.5.0 - 2026-12-05 (stable)
 - 39 new starting labs with their tests filled in, 69 in all, and 22 new check types, 50 in all (subnet plan, cabling, services, virtualization and security). Needs filter_netlab 0.5.0.
 - A bank of 34 questions in Serbian for the third year curriculum of computer networks in examples/rm-3 (Moodle XML).
