@@ -1,5 +1,9 @@
 # Changelog — qtype_netlab
 
+## 0.5.2 - 2026-12-10 (stable)
+
+- The labels of the starting grading tests, filled in when the teacher chooses a topology preset, come from the language files (en, sr_lt, sr_cr) instead of the JavaScript source (reviewer issue: hard-coded language strings).
+
 ## 0.5.1 - 2026-12-06 (stable)
 - Fixed the `examples/rm-3` question bank so no question awards marks before the student has done something.
 
