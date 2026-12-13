@@ -39,6 +39,7 @@ class qtype_netlab_edit_form extends question_edit_form {
         global $PAGE;
         $PAGE->requires->js_call_amd('qtype_netlab/form_presets', 'init');
         $PAGE->requires->js_call_amd('qtype_netlab/test_builder', 'init');
+        $PAGE->requires->js_call_amd('qtype_netlab/activity_wizard', 'init');
         $presets = [
             'troubleshooting_lab' => get_string('preset_troubleshooting', 'qtype_netlab'),
             'troubleshooting_vlan' => get_string('preset_troubleshooting_vlan', 'qtype_netlab'),

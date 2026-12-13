@@ -1,5 +1,9 @@
 # Changelog — qtype_netlab
 
+## 0.6.0 - 2026-12-13 (stable)
+
+- Activity wizard on the question editing form, above the Starting topology field: step 1 builds the starting topology on the canvas (changes are written to the field, or start again from the selected preset), step 2 lists devices and cables with check boxes to lock them (students cannot move, delete or rewire locked parts), step 3 shows the weight of every grading test with its share of the grade and the total. The plain fields stay available. Needs filter_netlab 0.20.0.
+
 ## 0.5.2 - 2026-12-10 (stable)
 
 - The labels of the starting grading tests, filled in when the teacher chooses a topology preset, come from the language files (en, sr_lt, sr_cr) instead of the JavaScript source (reviewer issue: hard-coded language strings).
