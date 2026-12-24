@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'qtype_netlab';
-$plugin->version      = 2026121302;
+$plugin->version      = 2026122400;
 $plugin->requires     = 2024100700; // Moodle 4.5.
 $plugin->supported    = [405, 503];
 $plugin->maturity     = MATURITY_STABLE;
-$plugin->release      = '0.6.0';
+$plugin->release      = '0.6.1';
 $plugin->dependencies = ['filter_netlab' => 2026121314];
 $plugin->source       = 'https://github.com/blagojevicboban/moodle-qtype_netlab';
 $plugin->tracker      = 'https://github.com/blagojevicboban/moodle-qtype_netlab/issues';

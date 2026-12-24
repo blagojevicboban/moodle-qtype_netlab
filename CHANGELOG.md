@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.6.1 - 2026-12-24 (stable)
+- Fixed: hints are saved, and the edit form shows the saved feedback and hints again.
+
 ## 0.6.0 - 2026-12-13 (stable)
 
 - Activity wizard on the question editing form, above the Starting topology field: step 1 builds the starting topology on the canvas (changes are written to the field, or start again from the selected preset), step 2 lists devices and cables with check boxes to lock them (students cannot move, delete or rewire locked parts), step 3 shows the weight of every grading test with its share of the grade and the total. The plain fields stay available. Needs filter_netlab 0.21.0, where a locked device also keeps its configuration (CLI and Config tab).

@@ -145,6 +145,18 @@ class qtype_netlab_edit_form extends question_edit_form {
     }
 
     /**
+     * Fill the feedback and hint editors with the saved texts.
+     *
+     * @param object $question
+     * @return object
+     */
+    protected function data_preprocessing($question) {
+        $question = parent::data_preprocessing($question);
+        $question = $this->data_preprocessing_combined_feedback($question, true);
+        return $this->data_preprocessing_hints($question, true, true);
+    }
+
+    /**
      * Question type identifier.
      *
      * @return string
