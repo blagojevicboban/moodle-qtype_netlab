@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.6.2 - 2026-12-24 (stable)
+- Fixed: images in hints and in the feedback are shown to the student.
+
 ## 0.6.1 - 2026-12-24 (stable)
 - Fixed: hints are saved, and the edit form shows the saved feedback and hints again.
 
