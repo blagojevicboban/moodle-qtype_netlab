@@ -17,14 +17,14 @@
  * Activity wizard of the qtype_netlab editing form: three steps (starting topology, locked parts, points) over the
  * same fields as the plain form, which stay available underneath.
  *
- * @module     qtype_netlab/activity_wizard
+ * @module     qtype_netlab/activity_wizard-lazy
  * @copyright  2026 Boban Blagojevic
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 import {getStrings} from 'core/str';
-import {NetLabWorkspace} from 'filter_netlab/ui/workspace';
-import {NETLAB_PRESETS} from 'filter_netlab/presets';
+import {NetLabWorkspace} from 'filter_netlab/ui/workspace-lazy';
+import {NETLAB_PRESETS} from 'filter_netlab/presets-lazy';
 import {load as loadWorkspaceStrings} from 'filter_netlab/langload';
 
 const KEYS = [

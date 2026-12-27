@@ -19,13 +19,15 @@
  * Renders an interactive row-based builder above the #id_gradingtests textarea
  * and keeps both two-way synchronized so teachers do not have to author raw JSON.
  *
- * @module     qtype_netlab/test_builder
+ * @module     qtype_netlab/test_builder-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /* eslint-disable camelcase, quote-props */
 import {getStrings} from 'core/str';
+import {gradeTopology} from 'filter_netlab/grader-lazy';
+import {NETLAB_PRESETS} from 'filter_netlab/presets-lazy';
 
 const COMPONENT = 'qtype_netlab';
 
@@ -365,13 +367,16 @@ export async function init() {
     }
     textarea.dataset.netlabBuilderMounted = '1';
 
-    const [addLabel, toggleJsonLabel, removeLabel, weightLabel, labelPlaceholder] = await getStrings([
-        {key: 'builder_addtest', component: COMPONENT},
-        {key: 'builder_togglejson', component: COMPONENT},
-        {key: 'builder_remove', component: COMPONENT},
-        {key: 'builder_weight', component: COMPONENT},
-        {key: 'builder_labelplaceholder', component: COMPONENT},
-    ]);
+    const [addLabel, toggleJsonLabel, removeLabel, weightLabel, labelPlaceholder, runTestsLabel, invalidTopoLabel] =
+        await getStrings([
+            {key: 'builder_addtest', component: COMPONENT},
+            {key: 'builder_togglejson', component: COMPONENT},
+            {key: 'builder_remove', component: COMPONENT},
+            {key: 'builder_weight', component: COMPONENT},
+            {key: 'builder_labelplaceholder', component: COMPONENT},
+            {key: 'builder_runtests', component: COMPONENT},
+            {key: 'error_invalidtopology', component: COMPONENT},
+        ]);
 
     let tests = [];
     const loadFromTextarea = () => {
@@ -542,8 +547,53 @@ export async function init() {
         },
     });
 
+    const previewEl = el('div', {className: 'netlab-test-builder-preview mt-2'});
+
+    const runTestsBtn = el('button', {
+        className: 'btn btn-sm btn-outline-success mr-2',
+        text: runTestsLabel,
+        attrs: {type: 'button'},
+        on: {
+            click: () => {
+                previewEl.textContent = '';
+                const topoField = document.getElementById('id_initialtopology');
+                const presetField = document.getElementById('id_preset');
+                let topo = null;
+                if (topoField && topoField.value.trim()) {
+                    try {
+                        topo = JSON.parse(topoField.value);
+                    } catch (e) {
+                        topo = null;
+                    }
+                }
+                if (!topo && presetField && NETLAB_PRESETS[presetField.value]) {
+                    topo = NETLAB_PRESETS[presetField.value].topology;
+                }
+                if (!topo || !Array.isArray(topo.devices)) {
+                    previewEl.appendChild(el('div', {className: 'text-danger small', text: invalidTopoLabel}));
+                    return;
+                }
+                const report = gradeTopology(topo, tests);
+                const pct = Math.round((report.fraction || 0) * 100);
+                previewEl.appendChild(el('div', {
+                    className: 'small font-weight-bold mb-1',
+                    text: `${report.passedCount}/${report.totalCount} (${pct}%)`,
+                }));
+                const ul = el('ul', {className: 'mb-0 pl-3 small'});
+                (report.results || []).forEach((r) => {
+                    ul.appendChild(el('li', {
+                        className: r.passed ? 'text-success' : 'text-danger',
+                        text: `${r.passed ? '✓' : '✕'} ${r.label || r.id}: ${r.detail || ''}`,
+                    }));
+                });
+                previewEl.appendChild(ul);
+            },
+        },
+    });
+
     container.appendChild(listEl);
-    container.appendChild(el('div', {className: 'mt-2'}, [addBtn, toggleJsonBtn]));
+    container.appendChild(el('div', {className: 'mt-2'}, [addBtn, runTestsBtn, toggleJsonBtn]));
+    container.appendChild(previewEl);
     textarea.parentNode.insertBefore(container, textarea);
 
     textarea.addEventListener('change', () => {

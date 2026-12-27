@@ -37,81 +37,87 @@ class qtype_netlab_edit_form extends question_edit_form {
      */
     protected function definition_inner($mform) {
         global $PAGE;
-        $PAGE->requires->js_call_amd('qtype_netlab/form_presets', 'init');
-        $PAGE->requires->js_call_amd('qtype_netlab/test_builder', 'init');
-        $PAGE->requires->js_call_amd('qtype_netlab/activity_wizard', 'init');
-        $presets = [
-            'troubleshooting_lab' => get_string('preset_troubleshooting', 'qtype_netlab'),
-            'troubleshooting_vlan' => get_string('preset_troubleshooting_vlan', 'qtype_netlab'),
-            'basic_lan' => get_string('preset_basic_lan', 'qtype_netlab'),
-            'static_routing' => get_string('preset_static_routing', 'qtype_netlab'),
-            'vlsm_three_subnets' => get_string('preset_vlsm', 'qtype_netlab'),
-            'vlan_trunk_two_switches' => get_string('preset_vlan_trunk', 'qtype_netlab'),
-            'router_on_a_stick' => get_string('preset_roas', 'qtype_netlab'),
-            'l3_switch_svi' => get_string('preset_l3_svi', 'qtype_netlab'),
-            'stp_triangle' => get_string('preset_stp', 'qtype_netlab'),
-            'ospf_triangle' => get_string('preset_ospf', 'qtype_netlab'),
-            'nat_pat_isp' => get_string('preset_nat_pat', 'qtype_netlab'),
-            'extended_acl_http' => get_string('preset_acl_http', 'qtype_netlab'),
-            'dhcp_dns_http_acl' => get_string('preset_dhcp_web', 'qtype_netlab'),
-            'ipv6_dual_stack' => get_string('preset_ipv6', 'qtype_netlab'),
-            'wifi_wpa2_dhcp' => get_string('preset_wifi', 'qtype_netlab'),
-            'hsrp_failover' => get_string('preset_hsrp', 'qtype_netlab'),
-            'etherchannel_lacp' => get_string('preset_etherchannel', 'qtype_netlab'),
-            'port_security_ssh' => get_string('preset_portsec_ssh', 'qtype_netlab'),
-            'ripv2_chain' => get_string('preset_ripv2', 'qtype_netlab'),
-            'ebgp_two_as' => get_string('preset_ebgp', 'qtype_netlab'),
-            'gre_tunnel_isp' => get_string('preset_gre', 'qtype_netlab'),
-            'syslog_tftp_mail_sniffer' => get_string('preset_ops_sniffer', 'qtype_netlab'),
-            'eigrp_triangle' => get_string('preset_eigrp', 'qtype_netlab'),
-            'standard_acl' => get_string('preset_std_acl', 'qtype_netlab'),
-            'static_nat_dmz' => get_string('preset_static_nat', 'qtype_netlab'),
-            'cdp_lldp_discovery' => get_string('preset_cdp_lldp', 'qtype_netlab'),
-            'ospfv3_ipv6' => get_string('preset_ospfv3', 'qtype_netlab'),
-            'inter_vlan_traditional' => get_string('preset_intervlan', 'qtype_netlab'),
-            'vrrp_failover' => get_string('preset_vrrp', 'qtype_netlab'),
-            'capstone_school' => get_string('preset_school', 'qtype_netlab'),
-            'tcp_handshake' => get_string('preset_tcp_handshake', 'qtype_netlab'),
-            'udp_dns' => get_string('preset_udp_dns', 'qtype_netlab'),
-            'subnet_fixed' => get_string('preset_subnet_fixed', 'qtype_netlab'),
-            'subnet_vlsm_personal' => get_string('preset_subnet_vlsm_personal', 'qtype_netlab'),
-            'ipv4_classes' => get_string('preset_ipv4_classes', 'qtype_netlab'),
-            'public_private_nat' => get_string('preset_public_private_nat', 'qtype_netlab'),
-            'cable_straight' => get_string('preset_cable_straight', 'qtype_netlab'),
-            'cable_crossover' => get_string('preset_cable_crossover', 'qtype_netlab'),
-            'cable_troubleshoot' => get_string('preset_cable_troubleshoot', 'qtype_netlab'),
-            'cable_choice' => get_string('preset_cable_choice', 'qtype_netlab'),
-            'topology_bus' => get_string('preset_topology_bus', 'qtype_netlab'),
-            'topology_ring' => get_string('preset_topology_ring', 'qtype_netlab'),
-            'topology_star' => get_string('preset_topology_star', 'qtype_netlab'),
-            'topology_extended_star' => get_string('preset_topology_extended_star', 'qtype_netlab'),
-            'topology_mesh' => get_string('preset_topology_mesh', 'qtype_netlab'),
-            'dns_hierarchy' => get_string('preset_dns_hierarchy', 'qtype_netlab'),
-            'dns_mail_mx' => get_string('preset_dns_mail_mx', 'qtype_netlab'),
-            'troubleshooting_dns' => get_string('preset_troubleshooting_dns', 'qtype_netlab'),
-            'dhcp_dora' => get_string('preset_dhcp_dora', 'qtype_netlab'),
-            'troubleshooting_dhcp' => get_string('preset_troubleshooting_dhcp', 'qtype_netlab'),
-            'http_vhosts' => get_string('preset_http_vhosts', 'qtype_netlab'),
-            'reverse_proxy' => get_string('preset_reverse_proxy', 'qtype_netlab'),
-            'http_load_test' => get_string('preset_http_load_test', 'qtype_netlab'),
-            'file_service_ftp' => get_string('preset_file_service_ftp', 'qtype_netlab'),
-            'email_imap' => get_string('preset_email_imap', 'qtype_netlab'),
-            'vm_network_modes' => get_string('preset_vm_network_modes', 'qtype_netlab'),
-            'vm_bridged_service' => get_string('preset_vm_bridged_service', 'qtype_netlab'),
-            'vm_nat_forward' => get_string('preset_vm_nat_forward', 'qtype_netlab'),
-            'vm_internal_lab' => get_string('preset_vm_internal_lab', 'qtype_netlab'),
-            'vm_vs_container' => get_string('preset_vm_vs_container', 'qtype_netlab'),
-            'firewall_dmz' => get_string('preset_firewall_dmz', 'qtype_netlab'),
-            'port_scan_ids' => get_string('preset_port_scan_ids', 'qtype_netlab'),
-            'arp_mitm' => get_string('preset_arp_mitm', 'qtype_netlab'),
-            'dhcp_snooping' => get_string('preset_dhcp_snooping', 'qtype_netlab'),
-            'proxy_filter' => get_string('preset_proxy_filter', 'qtype_netlab'),
-            'wifi_hardening' => get_string('preset_wifi_hardening', 'qtype_netlab'),
-            'connect_two_lans' => get_string('preset_connect_two_lans', 'qtype_netlab'),
-            'ap_modes' => get_string('preset_ap_modes', 'qtype_netlab'),
-            'capstone_cafe' => get_string('preset_capstone_cafe', 'qtype_netlab'),
+        $PAGE->requires->js_call_amd('qtype_netlab/form_presets-lazy', 'init');
+        $PAGE->requires->js_call_amd('qtype_netlab/test_builder-lazy', 'init');
+        $PAGE->requires->js_call_amd('qtype_netlab/activity_wizard-lazy', 'init');
+        $groups = [
+            get_string('ui_group_rm3', 'filter_netlab') => [
+                'topology_bus' => get_string('preset_topology_bus', 'qtype_netlab'),
+                'topology_ring' => get_string('preset_topology_ring', 'qtype_netlab'),
+                'topology_star' => get_string('preset_topology_star', 'qtype_netlab'),
+                'topology_extended_star' => get_string('preset_topology_extended_star', 'qtype_netlab'),
+                'topology_mesh' => get_string('preset_topology_mesh', 'qtype_netlab'),
+                'syslog_tftp_mail_sniffer' => get_string('preset_ops_sniffer', 'qtype_netlab'),
+                'tcp_handshake' => get_string('preset_tcp_handshake', 'qtype_netlab'),
+                'udp_dns' => get_string('preset_udp_dns', 'qtype_netlab'),
+                'basic_lan' => get_string('preset_basic_lan', 'qtype_netlab'),
+                'ipv4_classes' => get_string('preset_ipv4_classes', 'qtype_netlab'),
+                'public_private_nat' => get_string('preset_public_private_nat', 'qtype_netlab'),
+                'subnet_fixed' => get_string('preset_subnet_fixed', 'qtype_netlab'),
+                'vlsm_three_subnets' => get_string('preset_vlsm', 'qtype_netlab'),
+                'subnet_vlsm_personal' => get_string('preset_subnet_vlsm_personal', 'qtype_netlab'),
+                'cable_choice' => get_string('preset_cable_choice', 'qtype_netlab'),
+                'cable_straight' => get_string('preset_cable_straight', 'qtype_netlab'),
+                'cable_crossover' => get_string('preset_cable_crossover', 'qtype_netlab'),
+                'cable_troubleshoot' => get_string('preset_cable_troubleshoot', 'qtype_netlab'),
+                'connect_two_lans' => get_string('preset_connect_two_lans', 'qtype_netlab'),
+                'router_on_a_stick' => get_string('preset_roas', 'qtype_netlab'),
+                'wifi_wpa2_dhcp' => get_string('preset_wifi', 'qtype_netlab'),
+                'ap_modes' => get_string('preset_ap_modes', 'qtype_netlab'),
+                'troubleshooting_lab' => get_string('preset_troubleshooting', 'qtype_netlab'),
+                'troubleshooting_vlan' => get_string('preset_troubleshooting_vlan', 'qtype_netlab'),
+                'vm_network_modes' => get_string('preset_vm_network_modes', 'qtype_netlab'),
+                'vm_bridged_service' => get_string('preset_vm_bridged_service', 'qtype_netlab'),
+                'vm_nat_forward' => get_string('preset_vm_nat_forward', 'qtype_netlab'),
+                'vm_internal_lab' => get_string('preset_vm_internal_lab', 'qtype_netlab'),
+                'vm_vs_container' => get_string('preset_vm_vs_container', 'qtype_netlab'),
+                'dns_hierarchy' => get_string('preset_dns_hierarchy', 'qtype_netlab'),
+                'dns_mail_mx' => get_string('preset_dns_mail_mx', 'qtype_netlab'),
+                'troubleshooting_dns' => get_string('preset_troubleshooting_dns', 'qtype_netlab'),
+                'dhcp_dora' => get_string('preset_dhcp_dora', 'qtype_netlab'),
+                'troubleshooting_dhcp' => get_string('preset_troubleshooting_dhcp', 'qtype_netlab'),
+                'http_vhosts' => get_string('preset_http_vhosts', 'qtype_netlab'),
+                'reverse_proxy' => get_string('preset_reverse_proxy', 'qtype_netlab'),
+                'http_load_test' => get_string('preset_http_load_test', 'qtype_netlab'),
+                'file_service_ftp' => get_string('preset_file_service_ftp', 'qtype_netlab'),
+                'email_imap' => get_string('preset_email_imap', 'qtype_netlab'),
+                'capstone_school' => get_string('preset_school', 'qtype_netlab'),
+                'capstone_cafe' => get_string('preset_capstone_cafe', 'qtype_netlab'),
+            ],
+            get_string('ui_group_zis', 'filter_netlab') => [
+                'port_security_ssh' => get_string('preset_portsec_ssh', 'qtype_netlab'),
+                'standard_acl' => get_string('preset_std_acl', 'qtype_netlab'),
+                'extended_acl_http' => get_string('preset_acl_http', 'qtype_netlab'),
+                'static_nat_dmz' => get_string('preset_static_nat', 'qtype_netlab'),
+                'firewall_dmz' => get_string('preset_firewall_dmz', 'qtype_netlab'),
+                'port_scan_ids' => get_string('preset_port_scan_ids', 'qtype_netlab'),
+                'arp_mitm' => get_string('preset_arp_mitm', 'qtype_netlab'),
+                'dhcp_snooping' => get_string('preset_dhcp_snooping', 'qtype_netlab'),
+                'proxy_filter' => get_string('preset_proxy_filter', 'qtype_netlab'),
+                'wifi_hardening' => get_string('preset_wifi_hardening', 'qtype_netlab'),
+            ],
+            get_string('ui_group_other', 'filter_netlab') => [
+                'static_routing' => get_string('preset_static_routing', 'qtype_netlab'),
+                'vlan_trunk_two_switches' => get_string('preset_vlan_trunk', 'qtype_netlab'),
+                'l3_switch_svi' => get_string('preset_l3_svi', 'qtype_netlab'),
+                'stp_triangle' => get_string('preset_stp', 'qtype_netlab'),
+                'ospf_triangle' => get_string('preset_ospf', 'qtype_netlab'),
+                'nat_pat_isp' => get_string('preset_nat_pat', 'qtype_netlab'),
+                'dhcp_dns_http_acl' => get_string('preset_dhcp_web', 'qtype_netlab'),
+                'ipv6_dual_stack' => get_string('preset_ipv6', 'qtype_netlab'),
+                'hsrp_failover' => get_string('preset_hsrp', 'qtype_netlab'),
+                'etherchannel_lacp' => get_string('preset_etherchannel', 'qtype_netlab'),
+                'ripv2_chain' => get_string('preset_ripv2', 'qtype_netlab'),
+                'ebgp_two_as' => get_string('preset_ebgp', 'qtype_netlab'),
+                'gre_tunnel_isp' => get_string('preset_gre', 'qtype_netlab'),
+                'eigrp_triangle' => get_string('preset_eigrp', 'qtype_netlab'),
+                'cdp_lldp_discovery' => get_string('preset_cdp_lldp', 'qtype_netlab'),
+                'ospfv3_ipv6' => get_string('preset_ospfv3', 'qtype_netlab'),
+                'inter_vlan_traditional' => get_string('preset_intervlan', 'qtype_netlab'),
+                'vrrp_failover' => get_string('preset_vrrp', 'qtype_netlab'),
+            ],
         ];
-        $mform->addElement('select', 'preset', get_string('preset', 'qtype_netlab'), $presets);
+        $mform->addElement('selectgroups', 'preset', get_string('preset', 'qtype_netlab'), $groups);
         $mform->setDefault('preset', 'troubleshooting_lab');
 
         $mform->addElement('advcheckbox', 'allowtopologyedit', get_string('allowtopologyedit', 'qtype_netlab'));
@@ -154,6 +160,32 @@ class qtype_netlab_edit_form extends question_edit_form {
         $question = parent::data_preprocessing($question);
         $question = $this->data_preprocessing_combined_feedback($question, true);
         return $this->data_preprocessing_hints($question, true, true);
+    }
+
+    /**
+     * Validate JSON fields in the question editing form.
+     *
+     * @param array $data
+     * @param array $files
+     * @return array
+     */
+    public function validation($data, $files): array {
+        $errors = parent::validation($data, $files);
+        $topo = trim((string) ($data['initialtopology'] ?? ''));
+        if ($topo !== '') {
+            $decoded = json_decode($topo, true);
+            if (!is_array($decoded) || !isset($decoded['devices']) || !is_array($decoded['devices'])) {
+                $errors['initialtopology'] = get_string('error_invalidtopology', 'qtype_netlab');
+            }
+        }
+        $tests = trim((string) ($data['gradingtests'] ?? ''));
+        if ($tests !== '') {
+            $decoded = json_decode($tests, true);
+            if (!is_array($decoded) || (count($decoded) > 0 && !array_is_list($decoded))) {
+                $errors['gradingtests'] = get_string('error_invalidtests', 'qtype_netlab');
+            }
+        }
+        return $errors;
     }
 
     /**

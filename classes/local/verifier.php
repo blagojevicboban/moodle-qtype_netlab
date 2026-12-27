@@ -71,6 +71,15 @@ class verifier {
         return $trimmed;
     }
 
+    /** @var string[] Static assertion types evaluated directly in PHP without simulation. */
+    private const STATIC_TYPES = [
+        'interface', 'vlan', 'static_route', 'acl', 'etherchannel', 'port_security', 'rip_config', 'nat_config',
+        'gre_tunnel', 'device_count', 'link_count', 'tftp_file', 'dns_record', 'http_vhost', 'proxy_pass',
+        'dhcp_reservation', 'ftp_file', 'vm_network', 'vm_forward', 'dhcp_snooping', 'arp_inspection',
+        'port_zone', 'proxy_block', 'wifi_security', 'syn_cookies', 'ids_enabled', 'vlsm_plan',
+        'cable_wiring', 'cable_media', 'ip_class',
+    ];
+
     /**
      * Verify a decoded student answer against the question's authoritative grading tests.
      *
@@ -91,6 +100,25 @@ class verifier {
             }
             $id = isset($res['id']) ? (string)$res['id'] : ('T' . ($idx + 1));
             $clientbyid[$id] = $res;
+        }
+
+        // When a server-side runner is configured, re-evaluate dynamic simulation assertions on the server.
+        if (runner::is_configured()) {
+            $dynamictests = [];
+            foreach ($tests as $idx => $test) {
+                if (is_array($test) && !in_array((string)($test['type'] ?? ''), self::STATIC_TYPES, true)) {
+                    $dynamictests[] = $test + ['id' => (string)($test['id'] ?? ('T' . ($idx + 1)))];
+                }
+            }
+            if (!empty($dynamictests)) {
+                $serverresults = runner::grade($topology, $dynamictests);
+                if (is_array($serverresults)) {
+                    foreach ($dynamictests as $dtest) {
+                        $did = (string)$dtest['id'];
+                        $clientbyid[$did] = $serverresults[$did] ?? ['passed' => false, 'detail' => 'Not measured by runner'];
+                    }
+                }
+            }
         }
 
         $totalweight = 0.0;

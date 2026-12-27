@@ -17,14 +17,16 @@
  * Quiz attempt controller for qtype_netlab.
  * Mounts NetLabWorkspace and writes serialized topology + deterministic grade results to the Moodle input.
  *
- * @module     qtype_netlab/attempt
+ * @module     qtype_netlab/attempt-lazy
  * @copyright  2026 Boban Blagojevic
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {NetLabWorkspace} from 'filter_netlab/ui/workspace';
-import {gradeTopology} from 'filter_netlab/grader';
+import {NetLabWorkspace} from 'filter_netlab/ui/workspace-lazy';
+import {gradeTopology} from 'filter_netlab/grader-lazy';
 import {load as loadWorkspaceStrings} from 'filter_netlab/langload';
+
+const GRADE_DEBOUNCE_MS = 400;
 
 /**
  * Mount the NetLab simulator for a single quiz question attempt.
@@ -65,15 +67,40 @@ export async function init(config) {
         }
     }
 
-    const syncAnswer = (currentTopology) => {
+    let pendingTopology = null;
+    let gradeTimer = null;
+
+    const flushAnswer = (currentTopology) => {
         if (config.readOnly) {
             return;
         }
-        const grade = gradeTopology(currentTopology, tests);
+        if (gradeTimer !== null) {
+            window.clearTimeout(gradeTimer);
+            gradeTimer = null;
+        }
+        const target = currentTopology || pendingTopology;
+        pendingTopology = null;
+        if (!target) {
+            return;
+        }
+        const grade = gradeTopology(target, tests);
         input.value = JSON.stringify({
-            topology: currentTopology,
+            topology: target,
             grade,
         });
+    };
+
+    const scheduleAnswer = (currentTopology) => {
+        if (config.readOnly) {
+            return;
+        }
+        pendingTopology = currentTopology;
+        if (gradeTimer !== null) {
+            window.clearTimeout(gradeTimer);
+        }
+        gradeTimer = window.setTimeout(() => {
+            flushAnswer(pendingTopology);
+        }, GRADE_DEBOUNCE_MS);
     };
 
     await loadWorkspaceStrings();
@@ -81,11 +108,29 @@ export async function init(config) {
         topology,
         preset: config.preset || 'troubleshooting_lab',
         readOnly: Boolean(config.readOnly),
+        lockTopology: Boolean(config.lockTopology),
         showPresets: false,
-        onChange: syncAnswer,
+        onChange: scheduleAnswer,
     });
 
-    if (!config.readOnly && !input.value) {
-        syncAnswer(ws.getTopologyJSON());
+    if (!config.readOnly) {
+        if (!input.value) {
+            flushAnswer(ws.getTopologyJSON());
+        }
+        const form = input.closest('form');
+        if (form) {
+            const flushNow = () => {
+                if (pendingTopology) {
+                    flushAnswer(pendingTopology);
+                }
+            };
+            form.addEventListener('submit', flushNow, true);
+            form.addEventListener('click', (evt) => {
+                const btn = evt.target?.closest?.('button, input[type="submit"]');
+                if (btn) {
+                    flushNow();
+                }
+            }, true);
+        }
     }
 }

@@ -24,20 +24,29 @@
 
 namespace qtype_netlab\privacy;
 
+use core_privacy\local\metadata\collection;
+
 /**
- * Privacy provider: qtype_netlab stores no personal data beyond Moodle's core question engine.
+ * Privacy provider: declares optional forwarding of submitted topologies to an external CodeLab Runner.
  *
  * @package    qtype_netlab
  * @copyright  2026 Boban Blagojevic
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\null_provider {
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\data_provider {
     /**
-     * Reason string.
+     * Describe external data sent when the optional server-side runner is configured.
      *
-     * @return string
+     * @param collection $collection
+     * @return collection
      */
-    public static function get_reason(): string {
-        return 'privacy:metadata';
+    public static function get_metadata(collection $collection): collection {
+        $collection->add_external_location_link('runner', [
+            'topology' => 'privacy:metadata:runner:topology',
+            'site' => 'privacy:metadata:runner:site',
+        ], 'privacy:metadata:runner');
+        return $collection;
     }
 }

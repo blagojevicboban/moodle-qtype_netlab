@@ -1,5 +1,13 @@
 # Changelog — qtype_netlab
 
+## 0.7.0 - 2026-12-27 (stable)
+- Fixed: unchecking `allowtopologyedit` now uses `lockTopology` instead of `readOnly`, so students can still configure devices and submit answers while being prevented from adding/deleting devices and cables.
+- Fixed: quiz review/feedback now displays server-verified results from `verifier::verify_and_grade()`.
+- Performance: converted all 4 AMD modules (`attempt`, `form_presets`, `test_builder`, `activity_wizard`) to `-lazy` (removing ~37.6 KB from Moodle `first.js`) and debounced grading during attempts with synchronous flush on submit.
+- Teacher UX: grouped the 69 presets in `edit_netlab_form.php`, added server-side JSON validation for `initialtopology` and `gradingtests`, and added a *Test grading* preview button in the visual Test Builder.
+- Optional exam mode: added CodeLab Runner integration (`settings.php`, `db/caches.php`, `classes/local/runner.php`) for deterministic server-side verification of dynamic simulation checks (`POST /netlab/grade`), with Privacy API declaration and PHPUnit tests.
+- Requires `filter_netlab` 0.22.0.
+
 ## 0.6.2 - 2026-12-24 (stable)
 - Fixed: images in hints and in the feedback are shown to the student.
 

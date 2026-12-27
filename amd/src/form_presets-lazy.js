@@ -17,7 +17,7 @@
  * Helper for qtype_netlab editing form: auto-populates starter grading assertions
  * when a teacher switches the base topology preset.
  *
- * @module     qtype_netlab/form_presets
+ * @module     qtype_netlab/form_presets-lazy
  * @copyright  2026 Boban Blagojevic
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

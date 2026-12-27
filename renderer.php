@@ -55,30 +55,37 @@ class qtype_netlab_renderer extends qtype_with_combined_feedback_renderer {
             'class' => 'qtype-netlab-mount',
         ]);
 
-        $this->page->requires->js_call_amd('qtype_netlab/attempt', 'init', [[
+        $this->page->requires->js_call_amd('qtype_netlab/attempt-lazy', 'init', [[
             'containerId' => $containerid,
             'inputId' => $containerid . '-input',
             'preset' => $question->preset,
             'initialTopology' => $question->initialtopology,
             'gradingTests' => $question->gradingtests,
-            'readOnly' => !empty($options->readonly) || empty($question->allowtopologyedit),
+            'readOnly' => !empty($options->readonly),
+            'lockTopology' => empty($question->allowtopologyedit),
         ]]);
 
-        // Show per-assertion test breakdown during review / feedback.
+        // Show server-verified per-assertion test breakdown during review / feedback.
         if ($options->feedback && $currentanswer !== '') {
             $decoded = qtype_netlab_question::decode_answer($currentanswer);
-            if ($decoded && !empty($decoded['grade']['results'])) {
-                $rows = '';
-                foreach ($decoded['grade']['results'] as $r) {
-                    $icon = !empty($r['passed']) ? '✓' : '✕';
-                    $cls = !empty($r['passed']) ? 'text-success' : 'text-danger';
-                    $rows .= html_writer::tag(
-                        'li',
-                        html_writer::tag('strong', $icon . ' ' . s($r['label'] ?? '')) . ': ' . s($r['detail'] ?? ''),
-                        ['class' => $cls]
-                    );
+            if ($decoded) {
+                $tests = json_decode($question->gradingtests ?: '[]', true);
+                $grade = (is_array($tests) && count($tests) > 0)
+                    ? \qtype_netlab\local\verifier::verify_and_grade($decoded, $tests)
+                    : ($decoded['grade'] ?? []);
+                if (!empty($grade['results'])) {
+                    $rows = '';
+                    foreach ($grade['results'] as $r) {
+                        $icon = !empty($r['passed']) ? '✓' : '✕';
+                        $cls = !empty($r['passed']) ? 'text-success' : 'text-danger';
+                        $rows .= html_writer::tag(
+                            'li',
+                            html_writer::tag('strong', $icon . ' ' . s($r['label'] ?? '')) . ': ' . s($r['detail'] ?? ''),
+                            ['class' => $cls]
+                        );
+                    }
+                    $output .= html_writer::tag('ul', $rows, ['class' => 'qtype-netlab-results mt-2']);
                 }
-                $output .= html_writer::tag('ul', $rows, ['class' => 'qtype-netlab-results mt-2']);
             }
         }
 
