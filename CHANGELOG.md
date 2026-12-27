@@ -1,5 +1,11 @@
 # Changelog — qtype_netlab
 
+## 0.7.1 - 2026-12-27 (stable)
+- The optional server-side check of dynamic tests works with CodeLab Runner 0.45.0, the first with `POST /netlab/grade`.
+- Fixed: requests to the runner carry the short site identifier (as in `tiny_codelab`), so runners with a secret for each site and CodeLab Cloud accept them.
+- Fixed: an answer that cannot be sent to the runner (larger than 2 MB, or with numbers JSON cannot write) fails its dynamic checks instead of falling back to the results of the browser.
+- A kind of check the runner does not know yet keeps the result of the browser.
+
 ## 0.7.0 - 2026-12-27 (stable)
 - Fixed: unchecking `allowtopologyedit` now uses `lockTopology` instead of `readOnly`, so students can still configure devices and submit answers while being prevented from adding/deleting devices and cables.
 - Fixed: quiz review/feedback now displays server-verified results from `verifier::verify_and_grade()`.

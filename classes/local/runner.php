@@ -31,6 +31,9 @@ class runner {
     /** @var int Seconds before retrying the same answer after a runner failure. */
     public const RETRY_AFTER = 300;
 
+    /** @var int Largest request the runner takes, in bytes; the ready labs have some tens of kilobytes. */
+    public const MAX_BYTES = 2097152;
+
     /**
      * Whether a runner URL and HMAC secret are configured.
      *
@@ -40,6 +43,16 @@ class runner {
         $url = trim((string) get_config('qtype_netlab', 'runnerurl'));
         $secret = trim((string) get_config('qtype_netlab', 'runnersecret'));
         return $url !== '' && $secret !== '';
+    }
+
+    /**
+     * The identifier of this site for the runner, the same as tiny_codelab uses (a runner may have a secret for each site).
+     *
+     * @return string first 12 characters of the SHA-1 of the site address
+     */
+    public static function site(): string {
+        global $CFG;
+        return substr(sha1($CFG->wwwroot), 0, 12);
     }
 
     /**
@@ -77,8 +90,9 @@ class runner {
             return null;
         }
         $body = json_encode(['topology' => $topology, 'tests' => array_values($tests)]);
-        if (!is_string($body)) {
-            return null;
+        if (!is_string($body) || strlen($body) > self::MAX_BYTES) {
+            // Only the topology can cause this. The results of the browser must not count, or a student could choose them.
+            return self::all_failed($tests);
         }
         $cache = \cache::make('qtype_netlab', 'grades');
         $key = sha1(trim((string) get_config('qtype_netlab', 'runnerurl')) . "\n" . $body);
@@ -88,6 +102,21 @@ class runner {
         }
         $results = self::request($body);
         $cache->set($key, ['time' => time(), 'results' => $results]);
+        return $results;
+    }
+
+    /**
+     * Failed results for an answer the runner cannot get.
+     *
+     * @param array $tests dynamic tests
+     * @return array<string, array>
+     */
+    private static function all_failed(array $tests): array {
+        $results = [];
+        foreach (array_values($tests) as $idx => $test) {
+            $id = (string) ($test['id'] ?? ('T' . ($idx + 1)));
+            $results[$id] = ['id' => $id, 'passed' => false, 'detail' => 'The topology could not be simulated'];
+        }
         return $results;
     }
 
@@ -104,7 +133,7 @@ class runner {
         $secret = trim((string) get_config('qtype_netlab', 'runnersecret'));
         $timeout = max(3, min(60, (int) (get_config('qtype_netlab', 'runnertimeout') ?: 15)));
         $nonce = bin2hex(random_bytes(16));
-        $headers = self::sign($body, $secret, $CFG->wwwroot, time(), $nonce);
+        $headers = self::sign($body, $secret, self::site(), time(), $nonce);
 
         $curl = new \curl();
         $curl->setHeader($headers);

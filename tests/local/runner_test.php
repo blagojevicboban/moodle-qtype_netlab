@@ -105,6 +105,55 @@ final class runner_test extends \advanced_testcase {
     }
 
     /**
+     * The site is identified as in tiny_codelab, so that a runner with a secret for each site accepts the request.
+     */
+    public function test_site(): void {
+        global $CFG;
+        $this->assertSame(substr(sha1($CFG->wwwroot), 0, 12), runner::site());
+    }
+
+    /**
+     * An answer that cannot be sent fails its dynamic checks instead of using the results of the browser.
+     *
+     * @covers \qtype_netlab\local\verifier
+     */
+    public function test_answer_that_cannot_be_sent_fails(): void {
+        $this->resetAfterTest();
+        set_config('runnerurl', 'https://runner.example.com', 'qtype_netlab');
+        set_config('runnersecret', 'top-secret', 'qtype_netlab');
+        $tests = [['id' => 'T1', 'type' => 'ping', 'src' => 'PC1', 'dst' => '10.0.0.1', 'weight' => 1]];
+        $device = ['id' => 'PC1', 'type' => 'pc', 'interfaces' => []];
+        // A number that JSON cannot write, and an answer larger than the runner takes.
+        foreach ([json_decode('1e999'), str_repeat('x', runner::MAX_BYTES)] as $value) {
+            $forged = [
+                'topology' => ['devices' => [$device], 'links' => [], 'extra' => $value],
+                'grade' => ['results' => [['id' => 'T1', 'passed' => true]]],
+            ];
+            $this->assertSame(0.0, verifier::verify_and_grade($forged, $tests)['fraction']);
+        }
+    }
+
+    /**
+     * A kind of check the runner does not know keeps the result of the browser.
+     *
+     * @covers \qtype_netlab\local\verifier
+     */
+    public function test_unsupported_check_keeps_browser_result(): void {
+        $this->resetAfterTest();
+        set_config('runnerurl', 'https://runner.example.com', 'qtype_netlab');
+        set_config('runnersecret', 'top-secret', 'qtype_netlab');
+        \curl::mock_response(json_encode(['ok' => true, 'results' => [
+            ['id' => 'T1', 'passed' => false, 'detail' => 'Unknown assertion type: new', 'unsupported' => true],
+        ]]));
+        $data = [
+            'topology' => ['devices' => [['id' => 'PC1', 'type' => 'pc', 'interfaces' => []]], 'links' => []],
+            'grade' => ['results' => [['id' => 'T1', 'passed' => true, 'detail' => 'ok']]],
+        ];
+        $tests = [['id' => 'T1', 'type' => 'new', 'device' => 'PC1', 'weight' => 1]];
+        $this->assertSame(1.0, verifier::verify_and_grade($data, $tests)['fraction']);
+    }
+
+    /**
      * Privacy provider declares external forwarding to the runner.
      *
      * @covers \qtype_netlab\privacy\provider

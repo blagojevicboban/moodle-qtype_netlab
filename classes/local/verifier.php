@@ -115,6 +115,10 @@ class verifier {
                 if (is_array($serverresults)) {
                     foreach ($dynamictests as $dtest) {
                         $did = (string)$dtest['id'];
+                        if (!empty($serverresults[$did]['unsupported'])) {
+                            // The simulator of the runner is older than this kind of check.
+                            continue;
+                        }
                         $clientbyid[$did] = $serverresults[$did] ?? ['passed' => false, 'detail' => 'Not measured by runner'];
                     }
                 }
