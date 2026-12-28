@@ -1,5 +1,9 @@
 # Changelog — qtype_netlab
 
+## 0.8.0 - 2026-12-28 (stable)
+- New setting **Use the connection key of CodeLab** (off by default): exam mode uses the hosted runner whose connection key is set in `tiny_codelab`, without a URL and secret of its own. The URL and secret of this plugin come first when they are set.
+- Fixed: exam mode on CodeLab Cloud. The service finds the customer by the site in the connection key, and this plugin sent an identifier made from the address of the Moodle site, so the requests were refused and the results of the browser were used.
+
 ## 0.7.1 - 2026-12-27 (stable)
 - The optional server-side check of dynamic tests works with CodeLab Runner 0.45.0, the first with `POST /netlab/grade`.
 - Fixed: requests to the runner carry the short site identifier (as in `tiny_codelab`), so runners with a secret for each site and CodeLab Cloud accept them.

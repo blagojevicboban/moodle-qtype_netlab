@@ -35,14 +35,50 @@ class runner {
     public const MAX_BYTES = 2097152;
 
     /**
-     * Whether a runner URL and HMAC secret are configured.
+     * Whether there is a runner to ask: its own URL and secret, or the connection key of CodeLab when the administrator
+     * allows its use.
      *
      * @return bool
      */
     public static function is_configured(): bool {
-        $url = trim((string) get_config('qtype_netlab', 'runnerurl'));
+        return self::connection() !== null;
+    }
+
+    /**
+     * The runner that is asked. The URL and secret of this plugin come first, then the connection key of tiny_codelab.
+     *
+     * @return array|null keys url, secret and site, or null when there is no runner
+     */
+    public static function connection(): ?array {
+        $url = rtrim(trim((string) get_config('qtype_netlab', 'runnerurl')), '/');
         $secret = trim((string) get_config('qtype_netlab', 'runnersecret'));
-        return $url !== '' && $secret !== '';
+        if ($url !== '' && $secret !== '') {
+            return ['url' => $url, 'secret' => $secret, 'site' => self::site()];
+        }
+        if (!get_config('qtype_netlab', 'usecodelabkey')) {
+            return null;
+        }
+        return self::decode_key((string) get_config('tiny_codelab', 'cloudkey'));
+    }
+
+    /**
+     * Read a connection key of CodeLab: base64 of a JSON object with url (wss://...), secret and site. A hosted runner
+     * finds the customer by the site of the key, which is not the identifier made from the address of this Moodle.
+     *
+     * @param string $key
+     * @return array|null keys url (https://...), secret and site, or null when the key cannot be used
+     */
+    public static function decode_key(string $key): ?array {
+        $data = json_decode((string) base64_decode(trim($key), true), true);
+        if (!is_array($data)) {
+            return null;
+        }
+        $part = fn(string $name): string => is_string($data[$name] ?? null) ? trim($data[$name]) : '';
+        // Only an encrypted address: the answers of the students go over the internet.
+        if (!preg_match('~^(?:wss|https)://(.+)$~i', rtrim($part('url'), '/'), $m) || $part('secret') === '') {
+            return null;
+        }
+        return ['url' => 'https://' . $m[1], 'secret' => $part('secret'), 'site' => $part('site') ?: self::site()];
     }
 
     /**
@@ -86,7 +122,8 @@ class runner {
      * @return array<string, array>|null map of test id => result array, or null when unavailable/failed
      */
     public static function grade(array $topology, array $tests): ?array {
-        if (empty($tests) || !self::is_configured()) {
+        $connection = self::connection();
+        if (empty($tests) || $connection === null) {
             return null;
         }
         $body = json_encode(['topology' => $topology, 'tests' => array_values($tests)]);
@@ -95,12 +132,12 @@ class runner {
             return self::all_failed($tests);
         }
         $cache = \cache::make('qtype_netlab', 'grades');
-        $key = sha1(trim((string) get_config('qtype_netlab', 'runnerurl')) . "\n" . $body);
+        $key = sha1($connection['url'] . "\n" . $body);
         $known = $cache->get($key);
         if (is_array($known) && ($known['results'] !== null || $known['time'] > time() - self::RETRY_AFTER)) {
             return $known['results'];
         }
-        $results = self::request($body);
+        $results = self::request($body, $connection);
         $cache->set($key, ['time' => time(), 'results' => $results]);
         return $results;
     }
@@ -124,20 +161,19 @@ class runner {
      * Send one signed grading request to the runner.
      *
      * @param string $body JSON request body
+     * @param array $connection keys url, secret and site
      * @return array<string, array>|null map of test id => result array, or null on failure
      */
-    private static function request(string $body): ?array {
+    private static function request(string $body, array $connection): ?array {
         global $CFG;
         require_once($CFG->libdir . '/filelib.php');
-        $base = rtrim(trim((string) get_config('qtype_netlab', 'runnerurl')), '/');
-        $secret = trim((string) get_config('qtype_netlab', 'runnersecret'));
         $timeout = max(3, min(60, (int) (get_config('qtype_netlab', 'runnertimeout') ?: 15)));
         $nonce = bin2hex(random_bytes(16));
-        $headers = self::sign($body, $secret, self::site(), time(), $nonce);
+        $headers = self::sign($body, $connection['secret'], $connection['site'], time(), $nonce);
 
         $curl = new \curl();
         $curl->setHeader($headers);
-        $response = $curl->post($base . '/netlab/grade', $body, [
+        $response = $curl->post($connection['url'] . '/netlab/grade', $body, [
             'CURLOPT_TIMEOUT' => $timeout,
             'CURLOPT_CONNECTTIMEOUT' => min(5, $timeout),
         ]);
