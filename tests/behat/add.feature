@@ -15,6 +15,7 @@ Feature: Open the NetLab question editing form
       | user    | course | role           |
       | teacher | C1     | editingteacher |
 
+  @javascript
   Scenario: Open the form for adding a NetLab Network Simulation question
     When I am on the "Course 1" "core_question > course question bank" page logged in as teacher
     And I press "Create a new question ..."
