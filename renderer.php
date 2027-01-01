@@ -38,6 +38,9 @@ class qtype_netlab_renderer extends qtype_with_combined_feedback_renderer {
      * @return string
      */
     public function formulation_and_controls(question_attempt $qa, question_display_options $options): string {
+        if (class_exists('\\local_labtutor\\local\\question')) {
+            \local_labtutor\local\question::mount($this->page, $qa, $options, 'netlab', ['shown' => true]);
+        }
         $question = $qa->get_question();
         $inputname = $qa->get_qt_field_name('answer');
         $currentanswer = $qa->get_last_qt_var('answer', '');

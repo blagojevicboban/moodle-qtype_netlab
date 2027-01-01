@@ -1,5 +1,8 @@
 # Changelog — qtype_netlab
 
+## 0.9.0 - 2027-01-01 (stable)
+- New option *Lab Tutor hints* of a question: with the plugin `local_labtutor` 0.8.0 or later installed and switched on, students can ask for hints on that question, also in a quiz. Off by default. The option is kept in Moodle XML and in backups.
+
 ## 0.8.0 - 2026-12-28 (stable)
 - New setting **Use the connection key of CodeLab** (off by default): exam mode uses the hosted runner whose connection key is set in `tiny_codelab`, without a URL and secret of its own. The URL and secret of this plugin come first when they are set.
 - Fixed: exam mode on CodeLab Cloud. The service finds the customer by the site in the connection key, and this plugin sent an identifier made from the address of the Moodle site, so the requests were refused and the results of the browser were used.

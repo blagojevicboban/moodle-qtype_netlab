@@ -24,6 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['aihints'] = 'Dicas do Lab Tutor';
+$string['aihints_desc'] = 'Permitir que os estudantes peçam dicas progressivas ao Lab Tutor nesta questão';
+$string['aihints_help'] = 'Quando ativado e o plugin opcional Lab Tutor (local_labtutor) estiver ativo no site, os estudantes podem pedir dicas progressivas sem ver a solução.';
 $string['allowtopologyedit'] = 'Permitir que os estudantes adicionem/removam dispositivos e cabos';
 $string['builder_addtest'] = '+ Adicionar teste de avaliação';
 $string['builder_labelplaceholder'] = 'Descrição do teste';

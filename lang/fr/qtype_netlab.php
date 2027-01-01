@@ -24,6 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['aihints'] = 'Indices Lab Tutor';
+$string['aihints_desc'] = 'Autoriser les étudiants à demander des indices progressifs à Lab Tutor sur cette question';
+$string['aihints_help'] = 'Lorsque cette option est activée et que le plugin facultatif Lab Tutor (local_labtutor) est actif sur le site, les étudiants peuvent demander des indices progressifs sans voir la solution.';
 $string['allowtopologyedit'] = 'Autoriser les étudiants à ajouter/supprimer des équipements et des câbles';
 $string['builder_addtest'] = '+ Ajouter un test de notation';
 $string['builder_labelplaceholder'] = 'Description du test';

@@ -47,6 +47,7 @@ class backup_qtype_netlab_plugin extends backup_qtype_plugin {
             'partiallycorrectfeedback', 'partiallycorrectfeedbackformat',
             'incorrectfeedback', 'incorrectfeedbackformat',
             'shownumcorrect',
+            'aihints',
         ];
         $netlab = new backup_nested_element('netlab', ['id'], $fields);
         $pluginwrapper->add_child($netlab);

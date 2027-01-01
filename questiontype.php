@@ -47,6 +47,7 @@ class qtype_netlab extends question_type {
             'initialtopology',
             'gradingtests',
             'allowtopologyedit',
+            'aihints',
         ];
     }
 
@@ -70,6 +71,7 @@ class qtype_netlab extends question_type {
         $options->initialtopology = $question->initialtopology ?? '';
         $options->gradingtests = $question->gradingtests ?? '[]';
         $options->allowtopologyedit = !empty($question->allowtopologyedit) ? 1 : 0;
+        $options->aihints = !empty($question->aihints) ? 1 : 0;
         $options = $this->save_combined_feedback_helper($options, $question, $context, true);
         $DB->update_record('qtype_netlab_options', $options);
         $this->save_hints($question, true);
@@ -130,6 +132,7 @@ class qtype_netlab extends question_type {
         foreach ($fields as $field) {
             $imported->$field = $format->getpath($data, ['#', $field, 0, '#'], '');
         }
+        $imported->aihints = (int) $imported->aihints;
         $format->import_combined_feedback($imported, $data, false);
         $format->import_hints($imported, $data, false, false, $format->get_format($imported->questiontextformat));
         return $imported;

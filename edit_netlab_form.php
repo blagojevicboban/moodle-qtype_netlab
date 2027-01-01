@@ -146,6 +146,15 @@ class qtype_netlab_edit_form extends question_edit_form {
         $mform->setDefault('gradingtests', $defaulttests);
         $mform->addElement('static', 'personalvalues', '', get_string('personalvalues', 'qtype_netlab'));
 
+        $mform->addElement(
+            'advcheckbox',
+            'aihints',
+            get_string('aihints', 'qtype_netlab'),
+            get_string('aihints_desc', 'qtype_netlab')
+        );
+        $mform->addHelpButton('aihints', 'aihints', 'qtype_netlab');
+        $mform->setDefault('aihints', 0);
+
         $this->add_combined_feedback_fields(true);
         $this->add_interactive_settings(true, true);
     }
